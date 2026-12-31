@@ -1,4 +1,4 @@
-// The TRT infinity symbol as liquid blue metal, live in 3D. Every scene has its own empty slot in the page
+// The TRT infinity symbol as liquid metal, live in 3D: gold in dark mode, blue in light mode. Every scene has its own empty slot in the page
 // (.slot[data-scene]), so the 3D can never sit behind text. One hidden WebGL canvas renders them all.
 import * as THREE from 'three';
 
@@ -13,16 +13,20 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.
 let ratio=Math.min(devicePixelRatio||1,small?1.5:2);
 const scene=new THREE.Scene(),FOV=26,camera=new THREE.PerspectiveCamera(FOV,1,.1,90);
 
-// Studio of cool light panels, baked once into the reflections.
-{
- const env=new THREE.Scene();env.background=new THREE.Color(0x1c2740);
+// Studio of light panels, baked once per theme into the reflections: warm for gold, cool for blue.
+const studio=(back,a,b,c)=>{
+ const env=new THREE.Scene();env.background=new THREE.Color(back);
  const panel=(color,power,w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(power),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);};
  panel(0xffffff,11,7,1.4,0,7,2);panel(0xffffff,5,1.2,6,-7,1,4);
- panel(0xe6eeff,4,4,4,7,2,-1);panel(0xa9c4ff,3,5,5,3,-5,4);panel(0x7fa6ff,2.4,4,3,-6,-4,-2);panel(0xffffff,2.2,5,4,-4,3,-6);panel(0xffffff,1.8,3,3,2,2,8);
- const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,.07).texture;pm.dispose();
-}
+ panel(a,4,4,4,7,2,-1);panel(b,3,5,5,3,-5,4);panel(c,2.4,4,3,-6,-4,-2);panel(0xffffff,2.2,5,4,-4,3,-6);panel(0xffffff,1.8,3,3,2,2,8);
+ const pm=new THREE.PMREMGenerator(renderer),t=pm.fromScene(env,.07).texture;pm.dispose();return t;
+};
+const LOOKS={
+ dark:{env:studio(0x2a2216,0xfff3d6,0xffd999,0xffc46b),a:[1,.64,.17],b:[1,.78,.36],drops:[0xf2b233,0xffffff,0xd98f1c,0x3a3529,0xffd878]},
+ light:{env:studio(0x1c2740,0xe6eeff,0xa9c4ff,0x7fa6ff),a:[.05,.36,1],b:[.36,.66,1],drops:[0x2f6fff,0xffffff,0x184bed,0x1a2233,0x6f9bff]}
+};
 
-const uniforms={uTime:{value:0},uRad:{value:1},uStir:{value:0},uPulse:{value:-9}};
+const uniforms={uTime:{value:0},uRad:{value:1},uStir:{value:0},uPulse:{value:-9},uTintA:{value:new THREE.Vector3()},uTintB:{value:new THREE.Vector3()}};
 const SEG=small?220:360,RAD=small?24:40;
 const geo=new THREE.BufferGeometry();
 {
@@ -65,8 +69,8 @@ mat.onBeforeCompile=s=>{
   vec3 objectNormal=normalize(cos(v)*n1+sin(v)*n2);
   tubeP=c0+objectNormal*r; vMix=smoothstep(-1.,2.4,c0.x+c0.y*.25);`)
  .replace('#include <begin_vertex>','vec3 transformed=tubeP;');
- s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n varying float vMix;')
- .replace('#include <color_fragment>','diffuseColor.rgb*=mix(vec3(.05,.36,1.),vec3(.36,.66,1.),vMix);');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n varying float vMix; uniform vec3 uTintA,uTintB;')
+ .replace('#include <color_fragment>','diffuseColor.rgb*=mix(uTintA,uTintB,vMix);');
 };
 const tube=new THREE.Mesh(geo,mat);tube.frustumCulled=false;
 const group=new THREE.Group();group.add(tube);scene.add(group);
@@ -75,10 +79,12 @@ const group=new THREE.Group();group.add(tube);scene.add(group);
 const N=small?9:15,rnd=(seed=>()=>(seed=(seed*16807)%2147483647)/2147483647)(41);
 const drops=new THREE.InstancedMesh(new THREE.SphereGeometry(1,small?20:32,small?14:24),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.22,clearcoat:1,envMapIntensity:1.3}),N);
 drops.frustumCulled=false;
-const palette=[0x2f6fff,0xffffff,0x184bed,0x1a2233,0x6f9bff];
-const info=Array.from({length:N},(_,i)=>{drops.setColorAt(i,new THREE.Color(palette[i%palette.length]));
+const info=Array.from({length:N},(_,i)=>{
  return{side:i%2?1:-1,u:(i+.5)/N,w:rnd(),z:(rnd()-.5)*.8,ring:i/N*Math.PI*2,size:.09+rnd()*rnd()*.27,sp:.35+rnd()*.5,ph:rnd()*6.28};});
 group.add(drops);
+function paint(){const l=LOOKS[root.dataset.theme==='light'?'light':'dark'];scene.environment=l.env;uniforms.uTintA.value.set(...l.a);uniforms.uTintB.value.set(...l.b);
+ for(let i=0;i<N;i++)drops.setColorAt(i,new THREE.Color(l.drops[i%l.drops.length]));drops.instanceColor.needsUpdate=true;}
+paint();
 
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x),span=(a,b,x)=>ease(clamp((x-a)/(b-a)));
 const pointer={x:0,y:0,tx:0,ty:0};
@@ -168,4 +174,5 @@ const ro=new ResizeObserver(()=>{measure();wake();});
 for(const s of slots){io.observe(s.el);ro.observe(s.el);}ro.observe(document.body);
 document.addEventListener('visibilitychange',wake);
 new MutationObserver(wake).observe(toggle,{attributes:true,attributeFilter:['aria-pressed']});
+new MutationObserver(()=>{paint();draw(0);}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 new MutationObserver(measure).observe($('.versus'),{attributes:true,attributeFilter:['class']});

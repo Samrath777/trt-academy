@@ -39,7 +39,7 @@
  /* ---- light/dark wipe from the button ---- */
  {
   const btn=$('#themeToggle'),meta=$('meta[name="theme-color"]');
-  const sync=()=>{const light=root.dataset.theme==='light';btn.setAttribute('aria-pressed',String(light));meta.content=light?'#ffffff':'#04060b';};
+  const sync=()=>{const light=root.dataset.theme==='light';btn.setAttribute('aria-pressed',String(light));meta.content=light?'#ffffff':'#050504';};
   const flip=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';sync();try{localStorage.setItem('trt-theme',root.dataset.theme)}catch{}};
   btn.addEventListener('click',()=>{
    if(!document.startViewTransition||reduced.matches){flip();return;}

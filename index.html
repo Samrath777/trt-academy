@@ -3,7 +3,7 @@
 <title>Trade Referral Tagging (TRT) | Learn, Tag, Earn &amp; Keep Growing</title>
 <meta name="description" content="Understand the difference between human-to-human tagging and trade referral tagging. Learn how real trade can create rewards and business opportunities.">
 <meta property="og:title" content="Trade Referral Tagging | Learn, Tag, Earn &amp; Keep Growing"><meta property="og:site_name" content="TRT Academy"><meta property="og:image" content="https://samrath777.github.io/trt-academy/trt-hero-circle-poster-v14.webp">
-<meta name="theme-color" content="#04060b">
+<meta name="theme-color" content="#050504">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
@@ -21,16 +21,17 @@
 @font-face{font-family:"TRT Noto Malayalam";src:url("fonts/NotoSansMalayalam-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
 
 :root{--font:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--fast:.18s;--mid:.32s;
- --bg:#04060b;--panel:#0d121d;--ink:#ffffff;--soft:#c5cede;--faint:#94a1b8;--line:rgba(200,218,255,.14);--line-2:rgba(200,218,255,.3);
- --accent:#7ba2ff;--warn:#ffffff;--cta:linear-gradient(100deg,#3b74ff 0%,#184bed 60%,#0f37c4 100%);--on-accent:#ffffff;color-scheme:dark}
-html[data-theme="light"]{--bg:#ffffff;--panel:#ffffff;--ink:#0a1222;--soft:#3d4a60;--faint:#5b6980;--line:rgba(10,30,80,.13);--line-2:rgba(10,30,80,.3);--accent:#184bed;--warn:#0a1222;color-scheme:light}
+ --bg:#050504;--panel:#12110d;--ink:#ffffff;--soft:#d6d1c4;--faint:#a39c8a;--line:rgba(255,244,214,.13);--line-2:rgba(255,236,186,.28);
+ --accent:#f2c14b;--accent-2:#d99a26;--warn:#ffffff;--cta:linear-gradient(100deg,#fff0b8 0%,#f2c14b 42%,#c98a1b 100%);--on-accent:#120d02;color-scheme:dark}
+html[data-theme="light"]{--bg:#ffffff;--panel:#ffffff;--ink:#0a1222;--soft:#3d4a60;--faint:#5b6980;--line:rgba(10,30,80,.13);--line-2:rgba(10,30,80,.3);--accent:#184bed;--accent-2:#2f6bff;--warn:#0a1222;--cta:linear-gradient(100deg,#3b74ff 0%,#184bed 60%,#0f37c4 100%);--on-accent:#ffffff;color-scheme:light}
+html:not([data-theme="light"]) :is(.brand picture,.gl-fallback){filter:grayscale(1) sepia(1) saturate(3.4) hue-rotate(-6deg) brightness(1.05)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
 .wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-::selection{background:#184bed;color:#fff}
+::selection{background:var(--accent);color:var(--bg)}
 
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -85,7 +86,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 .hero{display:flex;min-height:max(600px,calc(100svh - 68px));text-align:center;padding:34px 0 40px}.hero>div{flex:1;min-width:0;display:flex;flex-direction:column}
 .hero .slot{flex:1;min-height:170px;margin:14px calc(50% - 50vw)}
 .hero-question h1{margin:0;font-size:clamp(40px,min(5.8vw,10svh),92px);line-height:1;letter-spacing:-.05em;font-weight:800;color:var(--ink)}
-.question-mark{display:inline-block;margin-inline-start:.06em;background:linear-gradient(100deg,var(--accent),#2f6bff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:normal}
+.question-mark{display:inline-block;margin-inline-start:.06em;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:normal}
 .hero-subquestion{margin:14px auto 0;max-width:640px;font-size:clamp(18px,2.1vw,24px);font-weight:550;color:var(--ink)}
 .actions{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
 .pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--cta);color:var(--on-accent);font-weight:750;font-size:16px;text-align:center;will-change:transform;transition:transform .3s var(--ease),filter var(--fast)}
@@ -108,7 +109,7 @@ html.clean-preview .webinar-daily-label,html.clean-preview .webinar-banner{displ
 .eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;font-weight:750;letter-spacing:.16em;font-size:12.5px;color:var(--soft);margin:0 0 18px;font-variant-numeric:tabular-nums}
 .eyebrow:before{content:"";width:22px;height:1px;background:currentColor}
 .market-figure{font-size:clamp(64px,11.5vw,168px);font-weight:800;line-height:1;letter-spacing:-.055em;color:var(--ink);margin:0}
-.market-figure>span:last-child{display:block;font-size:.42em;letter-spacing:-.03em;margin-top:.12em;background:linear-gradient(100deg,var(--accent),#2f6bff);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.market-figure>span:last-child{display:block;font-size:.42em;letter-spacing:-.03em;margin-top:.12em;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
 .odo{display:inline-flex;font-variant-numeric:tabular-nums}
 .odo-col{display:inline-block;height:1em;overflow:hidden;line-height:1}
 .odo-strip{display:flex;flex-direction:column;transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
