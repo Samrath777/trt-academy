@@ -19,11 +19,11 @@ const scene=new THREE.Scene(),FOV=26,camera=new THREE.PerspectiveCamera(FOV,1,.1
  const panel=(color,power,w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(power),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);};
  panel(0xffffff,11,7,1.4,0,7,2);panel(0xffffff,5,1.2,6,-7,1,4);
  panel(0xe6eeff,4,4,4,7,2,-1);panel(0xa9c4ff,3,5,5,3,-5,4);panel(0x7fa6ff,2.4,4,3,-6,-4,-2);panel(0xffffff,2.2,5,4,-4,3,-6);panel(0xffffff,1.8,3,3,2,2,8);
- const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,.03).texture;pm.dispose();
+ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,.07).texture;pm.dispose();
 }
 
-const uniforms={uTime:{value:0},uRound:{value:0},uRad:{value:1},uStir:{value:0},uPulse:{value:-9}};
-const SEG=small?180:300,RAD=small?20:32;
+const uniforms={uTime:{value:0},uRad:{value:1},uStir:{value:0},uPulse:{value:-9}};
+const SEG=small?220:360,RAD=small?24:40;
 const geo=new THREE.BufferGeometry();
 {
  const pos=[],idx=[];
@@ -33,23 +33,35 @@ const geo=new THREE.BufferGeometry();
  geo.setAttribute('normal',new THREE.Float32BufferAttribute(pos,3));
  geo.setIndex(idx);
 }
-const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.17,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.25,side:THREE.DoubleSide});
+// Centre line of the tube and a normal carried along it without twist, worked out here and read by the vertex shader.
+// The turn swings the right loop through depth: bend radius stays above .69 and the gap at the crossing above 1.1, so the .43 tube never cuts into itself.
+const line=new Float32Array((SEG+1)*12),lineTex=new THREE.DataTexture(line,SEG+1,3,THREE.RGBAFormat,THREE.FloatType);uniforms.uLine={value:lineTex};
+let lineAt=-1;
+function shapeLine(u){
+ if(Math.abs(u-lineAt)<1e-5)return;lineAt=u;
+ const P=[],T=[],n=[],swing=1.8*Math.sin(Math.PI*u),mix=(a,b)=>a+(b-a)*u;
+ for(let i=0;i<=SEG;i++){const t=i%SEG/SEG*Math.PI*2,s=Math.sin(t),c=Math.cos(t),d=1+s*s;
+  P.push(new THREE.Vector3(mix(2.55*c/d,1.75*c),mix(3*s*c/d,-1.75*s),mix(.56*s,0)+swing*s*(1+c)/2));}
+ for(let i=0;i<=SEG;i++)T.push(P[(i+1)%SEG].clone().sub(P[(i+SEG-1)%SEG]).normalize());
+ n.push(new THREE.Vector3(1,0,0).addScaledVector(T[0],-T[0].x).normalize());
+ const turn=new THREE.Quaternion(),side=new THREE.Vector3();
+ for(let i=1;i<=SEG;i++)n.push(n[i-1].clone().applyQuaternion(turn.setFromUnitVectors(T[i-1],T[i])).normalize());
+ const off=Math.atan2(side.crossVectors(T[0],n[SEG]).dot(n[0]),n[SEG].dot(n[0]));          // spread the leftover angle over the loop so the ends meet
+ for(let i=0;i<=SEG;i++){n[i].applyAxisAngle(T[i],off*i/SEG);side.crossVectors(T[i],n[i]);
+  P[i].toArray(line,i*4);n[i].toArray(line,(SEG+1+i)*4);side.toArray(line,(2*(SEG+1)+i)*4);}
+ lineTex.needsUpdate=true;
+}
+const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.3,clearcoat:.55,clearcoatRoughness:.2,envMapIntensity:1.45});
 mat.onBeforeCompile=s=>{
  Object.assign(s.uniforms,uniforms);
  s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
- uniform float uTime,uRound,uRad,uStir,uPulse; varying float vMix; vec3 tubeP;
- vec3 path(float t){
-  float s=sin(t),c=cos(t),d=1.+s*s;
-  vec3 p=vec3(2.55*c/d,3.0*s*c/d,.42*s);
-  vec3 ring=vec3(1.75*c,-1.75*s,0.);
-  return mix(p,ring,uRound);                                 // the right loop shrinks to nothing, then it opens to a circle
- }`)
+ uniform sampler2D uLine; uniform float uTime,uRad,uStir,uPulse; varying float vMix; vec3 tubeP;`)
  .replace('#include <beginnormal_vertex>',`
   float t=position.x*6.2831853,v=position.y*6.2831853;
-  vec3 c0=path(t),tn=normalize(path(t+.01)-path(t-.01));
-  vec3 rad=vec3(cos(t),-sin(t),0.),n1=normalize(rad-tn*dot(rad,tn)),n2=cross(tn,n1);
+  int k=int(position.x*${SEG}.+.5);
+  vec3 c0=texelFetch(uLine,ivec2(k,0),0).xyz,n1=texelFetch(uLine,ivec2(k,1),0).xyz,n2=texelFetch(uLine,ivec2(k,2),0).xyz;
   float ripple=abs(t-3.14159265)-uPulse*4.5;                 // a touch sends a bulge both ways round the loop
-  float r=.43*uRad*(1.+(.07+uStir*.16)*sin(t*3.+uTime*1.1)+(.045+uStir*.1)*sin(t*5.-uTime*1.7+v)+.5*exp(-ripple*ripple*5.)*step(0.,uPulse));
+  float r=.43*uRad*(1.+(.03+uStir*.1)*sin(t*3.+uTime*1.1)+(.018+uStir*.05)*sin(t*5.-uTime*1.7)+.5*exp(-ripple*ripple*5.)*step(0.,uPulse));
   vec3 objectNormal=normalize(cos(v)*n1+sin(v)*n2);
   tubeP=c0+objectNormal*r; vMix=smoothstep(-1.,2.4,c0.x+c0.y*.25);`)
  .replace('#include <begin_vertex>','vec3 transformed=tubeP;');
@@ -111,7 +123,7 @@ function drawSlot(s,dt,live){
  // The camera backs off until symbol and drops fit the slot, whatever its shape.
  const aspect=s.w/s.h,ey=1.95+cur.ring*.95,halfH=Math.max(ey,3.5/aspect),halfW=halfH*aspect;
  camera.aspect=aspect;camera.position.z=halfH/Math.tan(THREE.MathUtils.degToRad(FOV/2));camera.updateProjectionMatrix();
- uniforms.uTime.value=time;uniforms.uRound.value=cur.round;uniforms.uRad.value=cur.r;uniforms.uStir.value=stir;uniforms.uPulse.value=pulse;
+ uniforms.uTime.value=time;shapeLine(cur.round);uniforms.uRad.value=cur.r;uniforms.uStir.value=stir;uniforms.uPulse.value=pulse;
  tube.visible=cur.r>.02;group.scale.setScalar(cur.s);
  group.rotation.set(cur.rx+pointer.y*.14+Math.sin(time*.45)*.05,cur.ry+pointer.x*.26+Math.sin(time*.35)*.12,cur.rz+Math.sin(time*.25)*.03);
  const sum=cur.home+cur.ring+cur.chain+cur.flow||1,wide=halfW>4.6;
@@ -123,7 +135,7 @@ function drawSlot(s,dt,live){
   const gone=clamp(cur.fall*1.9-Math.abs(u)*1.6);                                          // the chain breaks in the middle first
   v.addScaledVector(tmp.set(u*5.2*(1+gone*.12),Math.cos(u*3)*.5-.3+Math.sin(time*1.1+i*.7)*.1-gone*gone*1.5,gone*(i%3-1)*.5),cur.chain/sum);
   a=d.ring+time*.75;const sn=Math.sin(a),cs=Math.cos(a),q=1+sn*sn;
-  v.addScaledVector(tmp.set(2.55*cs/q,3*sn*cs/q,.42*sn+.62),cur.flow/sum);
+  v.addScaledVector(tmp.set(2.55*cs/q,3*sn*cs/q,.56*sn+.62),cur.flow/sum);
   const even=(cur.chain+cur.flow*.8)/sum,size=d.size*(1-even)+(small?.17:.13)*even;
   o3.position.copy(v);o3.scale.setScalar(Math.max(1e-4,size*cur.dz*(1-(cur.ring/sum)*.35)*(1-gone*gone*cur.chain/sum)));o3.updateMatrix();drops.setMatrixAt(i,o3.matrix);}
  drops.instanceMatrix.needsUpdate=true;
