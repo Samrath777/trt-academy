@@ -22,7 +22,7 @@ const scene=new THREE.Scene(),FOV=26,camera=new THREE.PerspectiveCamera(FOV,1,.1
  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,.03).texture;pm.dispose();
 }
 
-const uniforms={uTime:{value:0},uFold:{value:0},uRound:{value:0},uRad:{value:1},uStir:{value:0},uPulse:{value:-9}};
+const uniforms={uTime:{value:0},uRound:{value:0},uRad:{value:1},uStir:{value:0},uPulse:{value:-9}};
 const SEG=small?180:300,RAD=small?20:32;
 const geo=new THREE.BufferGeometry();
 {
@@ -37,19 +37,17 @@ const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.
 mat.onBeforeCompile=s=>{
  Object.assign(s.uniforms,uniforms);
  s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
- uniform float uTime,uFold,uRound,uRad,uStir,uPulse; varying float vMix; vec3 tubeP;
+ uniform float uTime,uRound,uRad,uStir,uPulse; varying float vMix; vec3 tubeP;
  vec3 path(float t){
   float s=sin(t),c=cos(t),d=1.+s*s;
   vec3 p=vec3(2.55*c/d,3.0*s*c/d,.42*s);
-  float w=smoothstep(.15,-.9,p.x)*uFold*3.14159265;          // fold the left loop over the x axis
-  p.yz=vec2(p.y*cos(w)-p.z*sin(w),p.y*sin(w)+p.z*cos(w));
-  vec3 ring=vec3(1.75*c,1.75*s,0.);
-  return mix(p,ring,uRound);
+  vec3 ring=vec3(1.75*c,-1.75*s,0.);
+  return mix(p,ring,uRound);                                 // the right loop shrinks to nothing, then it opens to a circle
  }`)
  .replace('#include <beginnormal_vertex>',`
   float t=position.x*6.2831853,v=position.y*6.2831853;
   vec3 c0=path(t),tn=normalize(path(t+.01)-path(t-.01));
-  vec3 n1=normalize(cross(tn,vec3(0.,0.,1.)+vec3(1e-4))),n2=cross(tn,n1);
+  vec3 rad=vec3(cos(t),-sin(t),0.),n1=normalize(rad-tn*dot(rad,tn)),n2=cross(tn,n1);
   float ripple=abs(t-3.14159265)-uPulse*4.5;                 // a touch sends a bulge both ways round the loop
   float r=.43*uRad*(1.+(.07+uStir*.16)*sin(t*3.+uTime*1.1)+(.045+uStir*.1)*sin(t*5.-uTime*1.7+v)+.5*exp(-ripple*ripple*5.)*step(0.,uPulse));
   vec3 objectNormal=normalize(cos(v)*n1+sin(v)*n2);
@@ -76,17 +74,20 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('poin
 let pulse=-1;addEventListener('pointerdown',e=>{if(!e.target.closest('header'))pulse=0;},{passive:true});
 
 /* What each slot shows at progress p (0 = slot enters from below, 1 = it has left at the top; in the pinned comparison p runs over the whole section).
-   s: size. fold+round: infinity -> ring. r: tube thickness. home/ring/chain/flow: where the drops are. fall: chain broken. dz: drop size. */
-const base={s:1,fold:0,round:0,r:1,rx:-.12,ry:0,rz:0,home:0,ring:0,chain:0,flow:0,fall:0,dz:1};
+   s: size. round: infinity -> ring. r: tube thickness. home/ring/chain/flow: where the drops are. fall: chain broken. dz: drop size. */
+const base={s:1,round:0,r:1,rx:-.12,ry:0,rz:0,home:0,ring:0,chain:0,flow:0,fall:0,dz:1};
 const KEYS=Object.keys(base),list=$('.paths');
+// The symbol turns into a circle and back by itself, timed like the V19 animation: 5s infinity, 3s turn, 5s circle, 3s back.
+const turn=t=>{t%=16;return t<5?0:t<8?(t-5)/3:t<13?1:(16-t)/3;};
+const shape=(drops,more)=>{const q=turn(time+2),r=ease(q);return{round:r,ring:r,[drops]:1-r,...more};};
 const SCENES={
- hero:p=>({home:1,ry:(p-.5)*.9,rz:(p-.5)*.3}),
- market:p=>{const q=span(.12,.45,p);return{fold:q,round:q,home:1-q,ring:q,ry:-.5+p*.6};},
+ hero:p=>shape('home',{ry:(p-.5)*.9,rz:(p-.5)*.3}),
+ market:p=>shape('home',{ry:-.3+p*.6}),
  chain:(p,pin)=>({r:0,chain:1,dz:1.5,fall:pin?span(.15,.33,p):span(.5,.8,p)}),
- loop:(p,pin)=>({flow:1,dz:1.2,ry:pin?-.35+span(.35,.71,p)*.7:p-.5}),
- ask:p=>({flow:1,dz:1.1,ry:(p-.5)*.8}),
- roles:()=>[{fold:1,round:1,ring:1,ry:-.3},{flow:1,ry:-.35},{home:1,dz:1.5,rz:-.12}][+(list.dataset.role||0)],
- end:p=>({flow:1,dz:1.2,ry:(p-.7)*.8})
+ loop:(p,pin)=>shape('flow',{dz:1.2,ry:pin?-.35+span(.35,.71,p)*.7:p-.5}),
+ ask:p=>shape('flow',{dz:1.1,ry:(p-.5)*.8}),
+ roles:()=>[()=>shape('home',{ry:-.2}),()=>shape('flow',{ry:-.35}),()=>shape('home',{dz:1.5,rz:-.12})][+(list.dataset.role||0)](),
+ end:p=>shape('flow',{dz:1.2,ry:(p-.7)*.8})
 };
 const slots=[...document.querySelectorAll('.slot')].map(el=>{const canvas=document.createElement('canvas');el.append(canvas);
  return{el,canvas,ctx:canvas.getContext('2d'),name:el.dataset.scene,panel:el.closest('.panel'),on:false,w:0,h:0,top:0,cur:{...base,home:1,s:.55,r:.15,rz:.5}};});
@@ -110,7 +111,7 @@ function drawSlot(s,dt,live){
  // The camera backs off until symbol and drops fit the slot, whatever its shape.
  const aspect=s.w/s.h,ey=1.95+cur.ring*.95,halfH=Math.max(ey,3.5/aspect),halfW=halfH*aspect;
  camera.aspect=aspect;camera.position.z=halfH/Math.tan(THREE.MathUtils.degToRad(FOV/2));camera.updateProjectionMatrix();
- uniforms.uTime.value=time;uniforms.uFold.value=cur.fold;uniforms.uRound.value=cur.round;uniforms.uRad.value=cur.r;uniforms.uStir.value=stir;uniforms.uPulse.value=pulse;
+ uniforms.uTime.value=time;uniforms.uRound.value=cur.round;uniforms.uRad.value=cur.r;uniforms.uStir.value=stir;uniforms.uPulse.value=pulse;
  tube.visible=cur.r>.02;group.scale.setScalar(cur.s);
  group.rotation.set(cur.rx+pointer.y*.14+Math.sin(time*.45)*.05,cur.ry+pointer.x*.26+Math.sin(time*.35)*.12,cur.rz+Math.sin(time*.25)*.03);
  const sum=cur.home+cur.ring+cur.chain+cur.flow||1,wide=halfW>4.6;
