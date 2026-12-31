@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="dark"><head><script>(function(){var d=document.documentElement;if(new URLSearchParams(location.search).get("clean")==="1")d.classList.add("clean-preview");try{var t=localStorage.getItem("trt-theme");if(t==="light"||t==="dark")d.dataset.theme=t;}catch(e){}d.classList.add("js");})();</script>
+<!doctype html><html lang="en" data-theme="dark"><head><script>(function(){var d=document.documentElement;if(matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad/.test(navigator.userAgent))d.classList.add("phone");if(new URLSearchParams(location.search).get("clean")==="1")d.classList.add("clean-preview");try{var t=localStorage.getItem("trt-theme");if(t==="light"||t==="dark")d.dataset.theme=t;}catch(e){}d.classList.add("js");})();</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trade Referral Tagging (TRT) | Learn, Tag, Earn &amp; Keep Growing</title>
 <meta name="description" content="Understand the difference between human-to-human tagging and trade referral tagging. Learn how real trade can create rewards and business opportunities.">
@@ -219,6 +219,21 @@ main .wrap,.brand,footer .wrap{transition:opacity .26s var(--ease),filter .26s v
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:2}
 
+/* ---------- phones: ready-made sign instead of live 3D, only opacity and transform move ---------- */
+.phone .gl-fallback{display:none}
+.phone .slot{overflow:clip}
+.phone iframe.video:not(.play){display:none}
+.poster{position:relative;padding:0;overflow:hidden;cursor:pointer}.poster img{display:block;width:100%;height:100%;object-fit:cover}
+.poster svg{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%)}
+.phone .slot img.sign{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.phone .slot img.sign.seen{will-change:transform;animation:float 7s ease-in-out infinite alternate}
+.phone :is(.trade .connector,.live-dot){animation:none}
+@keyframes float{from{transform:translateY(-4px) rotate(-1.2deg)}to{transform:translateY(4px) rotate(1.2deg)}}
+.phone.js .mask-reveal{-webkit-mask:none;mask:none;opacity:0;transform:translateY(14px);transition:opacity .38s var(--ease),transform .38s var(--ease)}
+.phone.js .mask-reveal.in{opacity:1;transform:none}
+.phone.js .reveal{filter:none}
+html.phone.lang-swap :is(main .wrap,.brand,footer .wrap){filter:none}
+@media(prefers-reduced-motion:reduce){.phone .slot img.sign.seen{animation:none}}
+
 /* ---------- responsive ---------- */
 @media(max-width:1080px){.nav{gap:10px}.section-nav a{padding:8px 11px;font-size:13.5px}.brand small{display:none}}
 @media(max-width:900px){
@@ -352,6 +367,6 @@ html:not([lang="en"]) p,html:not([lang="en"]) li,html:not([lang="en"]) .lead{lin
 <button type="button" class="preview-refresh" id="previewRefresh" aria-label="Load the newest website version" hidden>Refresh latest · V20</button>
 <script src="i18n-v19.js" defer></script>
 <script src="webinar-v19.js" defer></script>
-<script src="app-v20.js" defer></script>
-<script type="module" src="hero-3d-v20.js"></script>
+<script src="app-v20.js?v=21" defer></script>
+<script type="module">if(!document.documentElement.classList.contains("phone"))import("./hero-3d-v20.js?v=21")</script>
 </body></html>

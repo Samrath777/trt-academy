@@ -1,6 +1,7 @@
 (() => {
  const root=document.documentElement;
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const phone=root.classList.contains('phone');   // set in the page head
  const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
  // Page positions are cached, so scrolling never forces a layout.
@@ -10,7 +11,7 @@
 
  /* ---- update check (same behaviour as V19, button only shows when there is something newer) ---- */
  {
-  const version=20, button=$('#previewRefresh'); let next=version;
+  const version=21, button=$('#previewRefresh'); let next=version;
   const reload=()=>{const u=new URL(location.href);u.searchParams.set('preview',String(Date.now()));location.replace(u.toString());};
   button.addEventListener('click',reload);
   const check=async()=>{
@@ -42,7 +43,7 @@
   const sync=()=>{const light=root.dataset.theme==='light';btn.setAttribute('aria-pressed',String(light));meta.content=light?'#ffffff':'#050504';};
   const flip=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';sync();try{localStorage.setItem('trt-theme',root.dataset.theme)}catch{}};
   btn.addEventListener('click',()=>{
-   if(!document.startViewTransition||reduced.matches){flip();return;}
+   if(!document.startViewTransition||reduced.matches||phone){flip();return;}
    const b=btn.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
    document.startViewTransition(flip).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:380,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
   });
@@ -118,6 +119,29 @@
   const odo=$('.odo');if(odo){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();rollOdo();}},{threshold:.4});o.observe(odo);}
  }
 
+ /* ---- phones: the sign as a ready-made animation (same frames as the 3D), decoded off the main thread ---- */
+ if(phone){
+  const toggle=$('#motionToggle'),imgs=$$('.slot').map(slot=>{const img=new Image();img.className='sign';img.alt='';img.kind=slot.dataset.scene==='chain'?'chain':'sign';slot.append(img);return img;});
+  const loaded=new Map();                                   // each file is fetched once, the still shows until it is ready
+  const load=src=>{if(!loaded.has(src))loaded.set(src,new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=()=>{loaded.delete(src);no();};i.src=src;}));return loaded.get(src);};
+  const show=()=>{const color=root.dataset.theme==='light'?'blue':'gold',move=!reduced.matches||toggle.getAttribute('aria-pressed')==='true';
+   for(const img of imgs){const file=`trt-phone-${img.kind}-${color}`,want=img.want=file+(move?'.webp':'-still.webp');
+    img.src=file+'-still.webp';if(move)load(want).then(()=>{if(img.want===want)img.src=want;},()=>{});}};
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)));imgs.forEach(i=>io.observe(i));   // off screen it does not float
+  new MutationObserver(show).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(show).observe(toggle,{attributes:true,attributeFilter:['aria-pressed']});show();
+ }
+
+ /* ---- phones: a photo and play button until tapped, so the YouTube players never load while scrolling ---- */
+ if(phone)for(const frame of $$('iframe.video')){
+  const id=()=>frame.src.match(/embed\/([\w-]+)/)[1],b=document.createElement('button');let shown='';
+  b.type='button';b.className='video poster';b.setAttribute('aria-label',frame.title);
+  b.innerHTML='<img alt="" loading="lazy" decoding="async"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#f03"/><path d="M27 14v20l18-10z" fill="#fff"/></svg>';
+  const reset=()=>{if(id()===shown)return;shown=id();$('img',b).src=`https://i.ytimg.com/vi/${shown}/maxresdefault.jpg`;frame.classList.remove('play');b.style.display='';};   // the language menu swaps the video
+  b.addEventListener('click',()=>{b.style.display='none';frame.classList.add('play');frame.src=`https://www.youtube-nocookie.com/embed/${shown}?autoplay=1&playsinline=1`;frame.focus();});
+  frame.before(b);new MutationObserver(reset).observe(frame,{attributes:true,attributeFilter:['src']});reset();
+ }
+
  /* ---- steps: active one lit, the rest dimmed ---- */
  {
   const box=$('.steps');
@@ -145,11 +169,11 @@
      panels.forEach((el,i)=>{const [a,c,d,e]=cuts[i],inn=ramp(a,c,p),out=ramp(d,e,p),o=Math.min(inn,1-out);
       if(el.__o===o)return;el.__o=o;el.style.opacity=o;el.style.visibility=o>0?'visible':'hidden';el.style.transform=o===1?'none':`translateY(${(1-inn)*60-out*60}px)`;});}
    }
-   if(grow&&!reduced.matches){const t=spot(grow.parentElement).top;if(t<innerHeight*1.2&&t>-innerHeight)grow.style.transform=`scale(${.58+.42*ramp(innerHeight*.95,innerHeight*.25,t)})`;}
+   if(grow&&!reduced.matches&&!phone){const t=spot(grow.parentElement).top;if(t<innerHeight*1.2&&t>-innerHeight)grow.style.transform=`scale(${.58+.42*ramp(innerHeight*.95,innerHeight*.25,t)})`;}
   };
   const fit=()=>{scene.classList.remove('pinned');panels.forEach(el=>{el.__o=null;el.style.cssText='';});
    const room=innerHeight-(innerWidth<=900?84:76);
-   const fits=!reduced.matches&&panels.every(el=>el.scrollHeight<=room);
+   const fits=!reduced.matches&&!phone&&panels.every(el=>el.scrollHeight<=room);
    scene.classList.toggle('pinned',fits);spots.clear();update();};
   let w=innerWidth,h=innerHeight;
   addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});
