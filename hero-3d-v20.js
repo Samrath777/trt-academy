@@ -159,10 +159,10 @@ function draw(dt){
 }
 // Slow device: step the resolution down until frames are quick again.
 let slow=0,pend=0;
-function loop(t){raf=0;const ms=t-last,dt=Math.min(.05,ms/1000||.016);last=t;time+=dt;pend+=dt;odd=!odd;if(!half||odd){draw(pend);pend=0;}
+function loop(t){raf=0;const ms=t-last,dt=Math.min(.05,ms/1000||.016);last=t;time+=dt;pend+=dt;odd=!odd;const save=half||small&&pageY!==prevY;if(!save||odd){draw(pend);pend=0;}
  slow=ms>24&&ms<400?slow+1:Math.max(0,slow-2);
- if(slow>24&&ratio<=1)half=true;   // last resort: 3D at half rate, scrolling stays free
- if(slow>24&&ratio>1){slow=0;ratio=Math.max(1,ratio*.8);renderer.setPixelRatio(ratio);resize();}
+ if(slow>10&&ratio<=1)half=true;   // last resort: 3D at half rate, scrolling stays free
+ if(slow>10&&ratio>1){slow=0;ratio=Math.max(1,ratio*.8);renderer.setPixelRatio(ratio);resize();}
  schedule();}
 function schedule(){if(!raf&&!document.hidden&&animated())raf=requestAnimationFrame(loop);}
 function still(){if(!animated())draw(0);}

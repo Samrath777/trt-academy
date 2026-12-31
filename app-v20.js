@@ -54,10 +54,10 @@
   const nav=$('.section-nav'),links=$$('a',nav);let active=null;
   const move=(a)=>{
    if(!a){nav.classList.remove('has-ink');return;}
-   const l=a.offsetLeft,r=nav.clientWidth-(a.offsetLeft+a.offsetWidth);
+   const end=links.at(-1),w=end.offsetLeft+end.offsetWidth,l=a.offsetLeft,r=w-(l+a.offsetWidth);   // clipped, not resized: no layout while it stretches
    const right=active&&a.offsetLeft>active.offsetLeft;
    nav.style.setProperty('--dl',right?'.09s':'0s');nav.style.setProperty('--dr',right?'0s':'.09s');
-   nav.style.setProperty('--l',l+'px');nav.style.setProperty('--r',r+'px');nav.classList.add('has-ink');
+   nav.style.setProperty('--w',w+'px');nav.style.setProperty('--l',l+'px');nav.style.setProperty('--r',r+'px');nav.classList.add('has-ink');
    if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});
   };
   const setActive=a=>{if(a===active)return;links.forEach(x=>x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));move(a);active=a;};
@@ -84,7 +84,7 @@
  new MutationObserver(()=>{for(const r of running)r.stop=true;running.clear();}).observe(root,{attributes:true,attributeFilter:['lang']});
  const glyphs='ABCDEFGHJKLMNPRSTUVXYZ0123456789$%+';
  function decode(el){
-  if(root.lang!=='en'||reduced.matches)return;
+  if(root.lang!=='en'||reduced.matches||matchMedia('(max-width:900px)').matches)return;   // relayouts every frame, too heavy for phones
   const node=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!node)return;
   const target=node.textContent,t0=performance.now(),run={stop:false};running.add(run);
   (function frame(t){
