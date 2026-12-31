@@ -24,7 +24,7 @@
  --bg:#050504;--panel:#12110d;--ink:#ffffff;--soft:#d6d1c4;--faint:#a39c8a;--line:rgba(255,244,214,.13);--line-2:rgba(255,236,186,.28);
  --accent:#f2c14b;--accent-2:#d99a26;--warn:#ffffff;--cta:linear-gradient(100deg,#fff0b8 0%,#f2c14b 42%,#c98a1b 100%);--on-accent:#120d02;color-scheme:dark}
 html[data-theme="light"]{--bg:#ffffff;--panel:#ffffff;--ink:#0a1222;--soft:#3d4a60;--faint:#5b6980;--line:rgba(10,30,80,.13);--line-2:rgba(10,30,80,.3);--accent:#184bed;--accent-2:#2f6bff;--warn:#0a1222;--cta:linear-gradient(100deg,#3b74ff 0%,#184bed 60%,#0f37c4 100%);--on-accent:#ffffff;color-scheme:light}
-html:not([data-theme="light"]) :is(.brand picture,.gl-fallback){filter:grayscale(1) sepia(1) saturate(3.4) hue-rotate(-6deg) brightness(1.05)}
+html:not([data-theme="light"]) .brand picture{filter:grayscale(1) sepia(1) saturate(3.4) hue-rotate(-6deg) brightness(1.05)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}
@@ -80,8 +80,9 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 #webinarCopyStatus{font-size:12.5px;color:var(--accent);margin-top:6px;min-height:1em}
 
 /* ---------- stage: 3D hero + market ---------- */
-.stage{position:relative}
-.slot{position:relative;min-height:0;pointer-events:none}.slot canvas,.gl-fallback{position:absolute;inset:0;width:100%;height:100%}.gl-fallback{object-fit:contain}.gl-on .gl-fallback{display:none}
+.stage{position:relative}.stage-top{position:relative}.stage-top>.hero{position:relative}
+.liquid{position:absolute;inset:0;overflow:hidden;pointer-events:none}.liquid canvas{display:block;width:100%;height:100%}.phone .liquid,.slot.drip{display:none}.phone .slot.drip{display:block;height:min(42vw,300px)}
+.slot{position:relative;min-height:0;pointer-events:none}.slot canvas,.gl-fallback{position:absolute;inset:0;width:100%;height:100%}.gl-fallback{object-fit:contain}.gl-on .gl-fallback{display:none}html[data-theme="light"] .gl-fallback{content:url(trt-phone-sign-blue-still.webp)}
 
 .hero{display:flex;min-height:max(600px,calc(100svh - 68px));text-align:center;padding:34px 0 40px}.hero>div{flex:1;min-width:0;display:flex;flex-direction:column}
 .hero .slot{flex:1;min-height:170px;margin:14px calc(50% - 50vw)}
@@ -232,6 +233,7 @@ main .wrap,.brand,footer .wrap{transition:opacity .26s var(--ease),filter .26s v
 .phone.js .mask-reveal.in{opacity:1;transform:none}
 .phone.js .reveal{filter:none}
 html.phone.lang-swap :is(main .wrap,.brand,footer .wrap){filter:none}
+.phone .slot.drip img.sign{object-fit:cover;animation:none}
 @media(prefers-reduced-motion:reduce){.phone .slot img.sign.seen{animation:none}}
 
 /* ---------- responsive ---------- */
@@ -307,13 +309,15 @@ html:not([lang="en"]) p,html:not([lang="en"]) li,html:not([lang="en"]) .lead{lin
 
 <main id="top">
 <section class="stage" id="learn">
+ <div class="stage-top"><div class="liquid" aria-hidden="true"></div>
  <div class="hero wrap"><div>
   <div class="hero-copy hero-question"><h1>Which business<br>should you start<span class="question-mark">?</span></h1><p class="hero-subquestion">Or how can you grow your current business?</p></div>
-  <div class="slot" data-scene="hero" aria-hidden="true"><img class="gl-fallback" src="trt-infinity-still-v7.webp" width="2166" height="1152" alt=""></div>
+  <div class="slot" data-scene="hero" aria-hidden="true"><img class="gl-fallback" src="trt-phone-sign-gold-still.webp" width="720" height="480" alt=""></div>
   <div class="actions"><a class="pill magnetic" href="#comparison">Understand the difference<span class="arrow" aria-hidden="true">→</span></a><a class="secondary" href="#global-garner">See the practical model</a></div>
   <aside class="webinar-banner" id="webinarBanner" aria-label="Live webinar countdown" hidden><div class="webinar-overlay-heading">Daily live webinar</div><div class="webinar-countdown" role="timer" aria-live="off"><span class="webinar-count-label">Starts in</span><strong id="webinarCountdown">30:00</strong></div><a id="webinarJoin" class="webinar-join" href="https://us06web.zoom.us/j/84799431950?pwd=wjS1g2Lh97HVWWbGxu6Y5qEVlgOEqg.1" target="_blank" rel="noopener noreferrer"><svg class="zoom-logo" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B5CFF"/><path fill="#fff" d="M7 11.2A2.2 2.2 0 0 1 9.2 9h10.6A2.2 2.2 0 0 1 22 11.2v9.6a2.2 2.2 0 0 1-2.2 2.2H9.2A2.2 2.2 0 0 1 7 20.8ZM23 13l4-3v12l-4-3Z"/></svg><span>Click here to join Zoom</span></a></aside>
   <button id="motionToggle" class="motion-toggle" hidden type="button" aria-pressed="false">Play animation</button>
  </div></div>
+ </div><div class="slot drip" data-scene="drip" aria-hidden="true"></div>
  <div class="market wrap"><div class="market-inner">
   <p class="eyebrow market-label decode reveal">The global spending opportunity</p>
   <div class="market-figure"><span class="odo-src">$63.2</span><span> Trillion</span></div>
@@ -367,6 +371,6 @@ html:not([lang="en"]) p,html:not([lang="en"]) li,html:not([lang="en"]) .lead{lin
 <button type="button" class="preview-refresh" id="previewRefresh" aria-label="Load the newest website version" hidden>Refresh latest · V20</button>
 <script src="i18n-v19.js" defer></script>
 <script src="webinar-v19.js" defer></script>
-<script src="app-v20.js?v=21" defer></script>
-<script type="module">if(!document.documentElement.classList.contains("phone"))import("./hero-3d-v20.js?v=21")</script>
+<script src="app-v20.js?v=22" defer></script>
+<script type="module">if(!document.documentElement.classList.contains("phone")){import("./hero-3d-v20.js?v=22");import("./liquid-v22.js")}</script>
 </body></html>

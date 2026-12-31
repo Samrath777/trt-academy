@@ -11,7 +11,7 @@
 
  /* ---- update check (same behaviour as V19, button only shows when there is something newer) ---- */
  {
-  const version=21, button=$('#previewRefresh'); let next=version;
+  const version=22, button=$('#previewRefresh'); let next=version;
   const reload=()=>{const u=new URL(location.href);u.searchParams.set('preview',String(Date.now()));location.replace(u.toString());};
   button.addEventListener('click',reload);
   const check=async()=>{
@@ -121,11 +121,11 @@
 
  /* ---- phones: the sign as a ready-made animation (same frames as the 3D), decoded off the main thread ---- */
  if(phone){
-  const toggle=$('#motionToggle'),imgs=$$('.slot').map(slot=>{const img=new Image();img.className='sign';img.alt='';img.kind=slot.dataset.scene==='chain'?'chain':'sign';slot.append(img);return img;});
+  const toggle=$('#motionToggle'),imgs=$$('.slot').map(slot=>{const img=new Image();img.className='sign';img.alt='';img.kind={chain:'chain',market:'discs',drip:'drip'}[slot.dataset.scene]||'sign';slot.append(img);return img;});
   const loaded=new Map();                                   // each file is fetched once, the still shows until it is ready
   const load=src=>{if(!loaded.has(src))loaded.set(src,new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=()=>{loaded.delete(src);no();};i.src=src;}));return loaded.get(src);};
   const show=()=>{const color=root.dataset.theme==='light'?'blue':'gold',move=!reduced.matches||toggle.getAttribute('aria-pressed')==='true';
-   for(const img of imgs){const file=`trt-phone-${img.kind}-${color}`,want=img.want=file+(move?'.webp':'-still.webp');
+   for(const img of imgs){const file=`trt-phone-${img.kind}-${color}`,want=img.want=file+(move&&img.kind!=='drip'?'.webp':'-still.webp');
     img.src=file+'-still.webp';if(move)load(want).then(()=>{if(img.want===want)img.src=want;},()=>{});}};
   const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)));imgs.forEach(i=>io.observe(i));   // off screen it does not float
   new MutationObserver(show).observe(root,{attributes:true,attributeFilter:['data-theme']});
