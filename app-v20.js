@@ -6,7 +6,7 @@
  // Page positions are cached, so scrolling never forces a layout.
  const spots=new Map(),spot=el=>{if(!spots.has(el)){const b=el.getBoundingClientRect();spots.set(el,{top:b.top+scrollY,height:b.height});}const s=spots.get(el),top=s.top-pageY;return {top,bottom:top+s.height,height:s.height};};
  let pageY=scrollY;addEventListener('scroll',()=>{pageY=scrollY;},{passive:true});
- new ResizeObserver(()=>spots.clear()).observe(document.body);addEventListener('trt-layout',()=>spots.clear());
+ new ResizeObserver(()=>spots.clear()).observe(document.body);
 
  /* ---- update check (same behaviour as V19, button only shows when there is something newer) ---- */
  {
@@ -39,8 +39,8 @@
  /* ---- light/dark wipe from the button ---- */
  {
   const btn=$('#themeToggle'),meta=$('meta[name="theme-color"]');
-  const sync=()=>{const light=root.dataset.theme==='light';btn.setAttribute('aria-pressed',String(light));meta.content=light?'#ffffff':'#050504';};
-  const flip=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';sync();try{localStorage.setItem('trt-theme',root.dataset.theme)}catch{}dispatchEvent(new Event('trt-theme'));};
+  const sync=()=>{const light=root.dataset.theme==='light';btn.setAttribute('aria-pressed',String(light));meta.content=light?'#ffffff':'#04060b';};
+  const flip=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';sync();try{localStorage.setItem('trt-theme',root.dataset.theme)}catch{}};
   btn.addEventListener('click',()=>{
    if(!document.startViewTransition||reduced.matches){flip();return;}
    const b=btn.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
@@ -75,7 +75,7 @@
    const b=el.getBoundingClientRect();if(b.bottom<-80||b.top>innerHeight+80)continue;
    const dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2);
    const near=Math.abs(dx)<b.width/2+48&&Math.abs(dy)<b.height/2+48;
-   el.style.transform=near?`translate(${dx*.22}px,${dy*.34}px)`:'';
+   el.style.transform=near?`translate(${dx*.1}px,${dy*.12}px)`:'';
   }},{passive:true});
  }
 
@@ -150,7 +150,7 @@
   const fit=()=>{scene.classList.remove('pinned');panels.forEach(el=>{el.__o=null;el.style.cssText='';});
    const room=innerHeight-(innerWidth<=900?84:76);
    const fits=!reduced.matches&&panels.every(el=>el.scrollHeight<=room);
-   scene.classList.toggle('pinned',fits);spots.clear();update();dispatchEvent(new Event('trt-layout'));};
+   scene.classList.toggle('pinned',fits);spots.clear();update();};
   let w=innerWidth,h=innerHeight;
   addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});
   addEventListener('resize',()=>{if(innerWidth!==w||Math.abs(innerHeight-h)>120){w=innerWidth;h=innerHeight;fit();}});  // ignore the phone address bar
