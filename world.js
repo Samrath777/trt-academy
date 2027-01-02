@@ -14,7 +14,7 @@ let still=reduced.matches;
 document.getElementById('motionToggle')?.addEventListener('click',e=>{still=e.currentTarget.getAttribute('aria-pressed')!=='true';wake();});
 
 /* ---------- renderer ---------- */
-const renderer=new THREE.WebGLRenderer({antialias:tier<2,powerPreference:'high-performance',stencil:false});
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',stencil:false});
 const canvas=renderer.domElement;canvas.id='world';canvas.setAttribute('aria-hidden','true');document.body.prepend(canvas);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene(),FOV=30,camera=new THREE.PerspectiveCamera(FOV,1,.1,140);
@@ -45,7 +45,7 @@ const shader=(vertexShader,fragmentShader,o={})=>new THREE.ShaderMaterial({unifo
 
 /* backdrop: a soft pool of light behind whatever is being shown */
 const sky=new THREE.Mesh(new THREE.PlaneGeometry(2,2),shader('varying vec2 p;void main(){p=position.xy;gl_Position=vec4(position.xy,1.,1.);}',
- 'uniform vec3 bg,halo;uniform vec2 focus,res;uniform float edge;varying vec2 p;float h(vec2 v){return fract(sin(dot(v,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 d=(p-focus)*vec2(res.x/res.y,1.);float g=exp(-dot(d,d)*1.15)*smoothstep(1.,.55,abs(p.y-focus.y)/edge);vec3 c=mix(bg,halo,g*.95);c+=(h(gl_FragCoord.xy)-.5)/190.;gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}',{set:{depthTest:false,depthWrite:false}}));
+ 'uniform vec3 bg,halo;uniform vec2 focus,res;uniform float edge;varying vec2 p;float h(vec2 v){return fract(sin(dot(v,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 d=(p-focus)*vec2(res.x/res.y,1.);float g=exp(-dot(d,d)*1.15)*smoothstep(1.,.55,abs(p.y-focus.y)/edge);vec3 c=mix(bg,halo,g*.95);c+=(h(gl_FragCoord.xy)-.5)/420.;gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}',{set:{depthTest:false,depthWrite:false}}));
 sky.frustumCulled=false;sky.renderOrder=-10;scene.add(sky);
 
 /* light that runs along a line: the trade moving */
@@ -176,7 +176,13 @@ const plainFloor=mesh(new THREE.PlaneGeometry(240,240),shader('varying float vz;
 async function addMirror(){const {Reflector}=await import('./lib/addons/objects/Reflector.js');
  mirror=new Reflector(new THREE.PlaneGeometry(240,240),{textureWidth:1024,textureHeight:640,clipBias:.002,multisample:4,shader:{name:'mirror',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null}},
   vertexShader:'uniform mat4 textureMatrix;varying vec4 q;varying float vz;void main(){q=textureMatrix*vec4(position,1.);vec4 m=modelViewMatrix*vec4(position,1.);vz=-m.z;gl_Position=projectionMatrix*m;}',
-  fragmentShader:`uniform vec3 color,bg,halo,floor;uniform sampler2D tDiffuse;uniform vec2 focus,res;uniform float fogN,fogF,mirror;varying vec4 q;varying float vz;void main(){vec2 u=q.xy/q.w;float s=.0016+.004*smoothstep(8.,26.,vz);vec3 r=vec3(0.);float W=0.;for(int i=-3;i<=3;i++)for(int j=-2;j<=2;j++){float k=exp(-float(i*i)*.16-float(j*j)*.3);r+=texture2D(tDiffuse,u+vec2(float(j)*s,float(i)*s*1.3)).rgb*k;W+=k;}r/=W;vec2 d=(gl_FragCoord.xy/res*2.-1.-vec2(focus.x,-.62))*vec2(res.x/res.y*.8,1.6);vec3 c=mix(floor,halo,exp(-dot(d,d)*1.3)*.62);vec2 dd=((gl_FragCoord.xy/res*2.-1.)-focus)*vec2(res.x/res.y,1.);vec3 far=mix(bg,halo,exp(-dot(dd,dd)*1.15)*.95);c=mix(c,r,mirror);c=mix(c,far,smoothstep(fogN*.3,fogF*.62,vz));gl_FragColor=vec4(c,1.);${OUT}}`}});
+  fragmentShader:`uniform vec3 color,bg,halo,floor;uniform sampler2D tDiffuse;uniform vec2 focus,res;uniform float fogN,fogF,mirror;varying vec4 q;varying float vz;void main(){vec2 u=q.xy/q.w;float s=.0016+.004*smoothstep(8.,26.,vz);vec3 r=vec3(0.);float W=0.;for(int i=-3;i<=3;i++)for(int j=-2;j<=2;j++){float k=exp(-float(i*i)*.16-float(j*j)*.3);r+=texture2D(tDiffuse,u+vec2(float(j)*s,float(i)*s*1.3)).rgb*k;W+=k;}r/=W;
+#ifdef TONE_MAPPING
+r=toneMapping(r);
+#endif
+vec2 d=(gl_FragCoord.xy/res*2.-1.-vec2(focus.x,-.62))*vec2(res.x/res.y*.8,1.6);vec3 c=mix(floor,halo,exp(-dot(d,d)*1.3)*.62);vec2 dd=((gl_FragCoord.xy/res*2.-1.)-focus)*vec2(res.x/res.y,1.);vec3 far=mix(bg,halo,exp(-dot(dd,dd)*1.15)*.95);c=mix(c,r,mirror);c=mix(c,far,smoothstep(fogN*.3,fogF*.62,vz));gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`}});
  Object.assign(mirror.material.uniforms,{bg:U.bg,halo:U.halo,floor:U.floor,focus:U.focus,res:U.res,fogN:U.fogN,fogF:U.fogF,mirror:U.mirror});mirror.rotation.x=-Math.PI/2;mirror.position.y=FLOOR;mirror.renderOrder=-5;scene.add(mirror);plainFloor.visible=false;wake();}
 
 /* ---------- glow on metal edges (strong computers, dark mode only) ---------- */
