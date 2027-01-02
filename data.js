@@ -196,7 +196,7 @@ window.TRT={
 "Follow Global Garner for daily updates": "दैनिक अपडेट के लिए Global Garner को फॉलो करें",
 "Join our official social media channels for the latest news, business updates and learning resources.": "ताज़ा समाचार, बिज़नेस अपडेट और सीखने के संसाधनों के लिए हमारे आधिकारिक सोशल मीडिया चैनलों से जुड़ें।",
 "Open the book": "किताब खोलें",
-"Tap the globe": "ग्लोब पर टैप करें",
+"Zoom into India on the globe": "ग्लोब पर भारत को पास से देखें",
 "Close the book": "किताब बंद करें",
 "All videos": "सभी वीडियो",
 "PDF guides": "PDF गाइड"
@@ -397,7 +397,7 @@ window.TRT={
 "Follow Global Garner for daily updates": "தினசரி புதுப்பிப்புகளுக்கு Global Garner-ஐ பின்தொடருங்கள்",
 "Join our official social media channels for the latest news, business updates and learning resources.": "சமீபத்திய செய்திகள், வணிகப் புதுப்பிப்புகள் மற்றும் கற்றல் வளங்களுக்கு எங்களின் அதிகாரப்பூர்வ சமூக ஊடக சேனல்களில் இணையுங்கள்.",
 "Open the book": "புத்தகத்தைத் திறக்கவும்",
-"Tap the globe": "உலக உருண்டையைத் தட்டவும்",
+"Zoom into India on the globe": "உலக உருண்டையில் இந்தியாவை அருகில் காண்க",
 "Close the book": "புத்தகத்தை மூடவும்",
 "All videos": "அனைத்து வீடியோக்கள்",
 "PDF guides": "PDF வழிகாட்டிகள்"
@@ -598,7 +598,7 @@ window.TRT={
 "Follow Global Garner for daily updates": "రోజువారీ అప్‌డేట్‌ల కోసం Global Garner‌ను ఫాలో అవ్వండి",
 "Join our official social media channels for the latest news, business updates and learning resources.": "తాజా వార్తలు, వ్యాపార అప్‌డేట్‌లు మరియు అభ్యాస వనరుల కోసం మా అధికారిక సోషల్ మీడియా ఛానళ్లలో చేరండి.",
 "Open the book": "పుస్తకాన్ని తెరవండి",
-"Tap the globe": "గ్లోబ్‌ను నొక్కండి",
+"Zoom into India on the globe": "గ్లోబ్‌పై భారతదేశాన్ని దగ్గరగా చూడండి",
 "Close the book": "పుస్తకాన్ని మూసివేయండి",
 "All videos": "అన్ని వీడియోలు",
 "PDF guides": "PDF గైడ్‌లు"
@@ -799,7 +799,7 @@ window.TRT={
 "Follow Global Garner for daily updates": "ದೈನಂದಿನ ನವೀಕರಣಗಳಿಗಾಗಿ Global Garner ಅನ್ನು ಫಾಲೋ ಮಾಡಿ",
 "Join our official social media channels for the latest news, business updates and learning resources.": "ಇತ್ತೀಚಿನ ಸುದ್ದಿ, ವ್ಯವಹಾರ ನವೀಕರಣಗಳು ಮತ್ತು ಕಲಿಕಾ ಸಂಪನ್ಮೂಲಗಳಿಗಾಗಿ ನಮ್ಮ ಅಧಿಕೃತ ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಚಾನೆಲ್‌ಗಳನ್ನು ಸೇರಿ.",
 "Open the book": "ಪುಸ್ತಕ ತೆರೆಯಿರಿ",
-"Tap the globe": "ಗ್ಲೋಬ್ ಒತ್ತಿರಿ",
+"Zoom into India on the globe": "ಗ್ಲೋಬ್ ಮೇಲೆ ಭಾರತವನ್ನು ಹತ್ತಿರದಿಂದ ನೋಡಿ",
 "Close the book": "ಪುಸ್ತಕ ಮುಚ್ಚಿರಿ",
 "All videos": "ಎಲ್ಲಾ ವೀಡಿಯೊಗಳು",
 "PDF guides": "PDF ಮಾರ್ಗದರ್ಶಿಗಳು"
@@ -1000,7 +1000,7 @@ window.TRT={
 "Follow Global Garner for daily updates": "ദൈനംദിന അപ്‌ഡേറ്റുകൾക്കായി Global Garner പിന്തുടരൂ",
 "Join our official social media channels for the latest news, business updates and learning resources.": "പുതിയ വാർത്തകൾ, ബിസിനസ് അപ്‌ഡേറ്റുകൾ, പഠന വിഭവങ്ങൾ എന്നിവയ്ക്കായി ഞങ്ങളുടെ ഔദ്യോഗിക സോഷ്യൽ മീഡിയ ചാനലുകളിൽ ചേരുക.",
 "Open the book": "പുസ്തകം തുറക്കുക",
-"Tap the globe": "ഗ്ലോബിൽ ടാപ്പ് ചെയ്യുക",
+"Zoom into India on the globe": "ഗ്ലോബിൽ ഇന്ത്യയെ അടുത്ത് കാണുക",
 "Close the book": "പുസ്തകം അടയ്ക്കുക",
 "All videos": "എല്ലാ വീഡിയോകളും",
 "PDF guides": "PDF ഗൈഡുകൾ"
