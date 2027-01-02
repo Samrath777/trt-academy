@@ -93,3 +93,6 @@ html[data-theme=dark] .book{--pp:#1b160d;--pi:#fff6e2;--ps:#cdbf9f;--pl:#3d3320;
 }
 @media(min-width:901px){.turn .price span{max-width:none}}
 @media(max-width:900px){.path .price span{flex:1 1 100%;max-width:none}}
+
+/* the top button lands with the section label just under the bar */
+#first-steps{scroll-margin-top:-15svh}@media(max-width:900px){#first-steps{scroll-margin-top:-12svh}}
