@@ -1,0 +1,39 @@
+/* Raised, bubbly buttons: a thick edge, a glossy face, a soft shadow. They lean to the pointer, sink under the finger and spring back. */
+:root{--spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+ --k1:#ffe3a0;--k2:#f7c155;--k3:#dc9a28;--ke:#8a560b;--ks:rgba(226,160,48,.34);--ki:#241602;--kg:.62;
+ --s1:#3a3120;--s2:#241e12;--s3:#17130b;--se:#6a4612;--ss:rgba(0,0,0,.7);--si:#fffaf0;--sg:.16;--sr:rgba(245,189,79,.34)}
+html[data-theme=light]{--k1:#4d80ff;--k2:#1c55f5;--k3:#0b3dd2;--ke:#062885;--ks:rgba(17,73,242,.36);--ki:#fff;--kg:.5;
+ --s1:#fff;--s2:#f4f8ff;--s3:#dde8ff;--se:#a5bdf0;--ss:rgba(24,66,170,.22);--si:#081530;--sg:.95;--sr:rgba(17,73,242,.2)}
+:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang,.play,#nums button[aria-current]){
+ --a:var(--s1);--b:var(--s2);--c:var(--s3);--e:var(--se);--sh:var(--ss);--g:var(--sg);--rim:var(--sr);
+ position:relative;isolation:isolate;border:0;border-radius:999px;color:var(--si);text-decoration:none;
+ background:radial-gradient(70px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,var(--hl,0)),transparent 72%),linear-gradient(180deg,var(--a),var(--b) 48%,var(--c));
+ box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 1px rgba(255,255,255,calc(var(--g)*.9)),inset 0 -4px 7px rgba(0,0,0,.13),0 var(--d) 0 var(--e),0 calc(var(--d) + 9px) 20px var(--sh);
+ transform:perspective(520px) translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+ transition:transform .65s var(--spring),box-shadow .65s var(--spring);touch-action:manipulation;user-select:none}
+:is(.btn:not(.line),.tabs button[aria-pressed=true],.doc a.me,.play,#nums button[aria-current]){--a:var(--k1);--b:var(--k2);--c:var(--k3);--e:var(--ke);--sh:var(--ks);--g:var(--kg);--rim:transparent;color:var(--ki)}
+:where(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang,.play,#nums button){--d:6px}
+.play{position:absolute!important}
+/* the gloss on top of the bubble */
+:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang,.play)::before{content:'';position:absolute;z-index:-1;left:10px;right:10px;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,var(--g)),rgba(255,255,255,0));opacity:.62;pointer-events:none}
+.round::before{left:18%;right:18%;top:5%}
+@media(hover:hover){:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang):hover{--hl:.3;transform:perspective(520px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.035);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 1px rgba(255,255,255,calc(var(--g)*.9)),inset 0 -4px 7px rgba(0,0,0,.13),0 calc(var(--d) + 3px) 0 var(--e),0 calc(var(--d) + 18px) 30px var(--sh)}}
+:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang):active{transition-duration:.07s;transform:perspective(520px) translateY(var(--d)) scale(1.02,.94);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 8px rgba(0,0,0,.28),0 0 0 var(--e),0 3px 8px var(--sh)}
+.btn{min-height:50px;padding:12px 24px;margin-bottom:6px}.btn.big{--d:8px;min-height:62px;padding:16px 32px}.row{gap:16px 14px}
+.link{--d:5px;margin-top:20px;padding:10px 20px 10px 15px;min-height:44px;border:0}
+.role .go{gap:13px;padding-bottom:5px}.role .go a{--d:4px;padding:8px 16px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1.2}.role .go a:hover{text-decoration:none}
+.doc div{gap:13px 9px;padding-bottom:5px}.doc a{--d:4px;padding:9px 16px}.tabs{gap:13px 9px;margin-bottom:22px}.tabs button{--d:4px;padding:6px 18px}.tabs button:disabled{box-shadow:none;background:none;transform:none;outline:1px dashed var(--line)}.tabs button:disabled::before{display:none}
+#social{gap:16px 12px}#social a{--d:5px;padding:13px 22px}.round{--d:6px;width:54px;height:54px;color:var(--accent)}.round:hover{color:var(--accent)}#nums{gap:4px}#nums button{border-radius:50%;width:36px;height:36px;transition:transform .5s var(--spring)}#nums button:hover{transform:translateY(-3px) scale(1.18)}#nums button:active{transform:scale(.88)}#nums button[aria-current]{--d:3px}
+.webinar summary,.lang{--d:4px}.webinar summary{padding:0 17px 0 10px}
+.play{--d:4px;height:46px;padding:0 19px 0 13px;bottom:20px}:is(.step,.lesson):hover .play{transform:perspective(520px) translateY(-3px) scale(1.07)}:is(.step,.lesson):active .play{transition-duration:.07s;transform:perspective(520px) translateY(4px) scale(1.02,.92);box-shadow:inset 0 3px 8px rgba(0,0,0,.28),0 0 0 var(--e)}
+/* cards lift too */
+.step,.lesson{box-shadow:0 10px 26px var(--ss)}.step{transition:transform .6s var(--spring),box-shadow .4s,border-color .25s}@media(hover:hover){.step:hover{transform:translateY(-6px);box-shadow:0 26px 46px var(--ss)}}.step:active{transition-duration:.08s;transform:scale(.985)}
+/* the theme switch: a ball in a groove */
+.switch{border:0;border-radius:999px;width:70px;box-shadow:inset 0 3px 7px rgba(0,0,0,.55),inset 0 0 0 1px var(--sr),0 2px 0 rgba(255,255,255,.14);transition:transform .5s var(--spring)}html[data-theme=light] .switch{box-shadow:inset 0 3px 7px rgba(10,30,90,.38),inset 0 0 0 1px var(--sr)}
+.switch i{width:30px;height:30px;top:6px;left:6px;background:radial-gradient(circle at 34% 26%,#fff6d8,#f7c155 42%,#a96d10);box-shadow:0 3px 6px rgba(0,0,0,.55);transition:transform .7s var(--spring)}html[data-theme=light] .switch i{transform:translateX(28px);background:radial-gradient(circle at 34% 26%,#cfdcff,#2a62fa 46%,#0730ac);box-shadow:0 3px 6px rgba(8,30,110,.45)}.switch:active{transform:scale(.93)}
+.calc .i{border-radius:50%;padding:20%;padding:clamp(12px,1.6vw,26px);width:clamp(62px,8vw,124px);height:clamp(62px,8vw,124px);background:linear-gradient(180deg,var(--s1),var(--s2) 48%,var(--s3));color:var(--accent);box-shadow:inset 0 2px 1px rgba(255,255,255,calc(var(--sg)*.9)),inset 0 -5px 9px rgba(0,0,0,.16),0 9px 0 var(--se),0 20px 30px rgba(0,0,0,.28);transition:transform .65s var(--spring),box-shadow .65s var(--spring)}.calc a:hover .i{transform:translateY(-4px) scale(1.06) rotate(-4deg)}.calc a:active .i{transition-duration:.07s;transform:translateY(9px) scale(1.02,.95);box-shadow:inset 0 3px 8px rgba(0,0,0,.28),0 0 0 var(--se)}
+.banner .btn{margin-bottom:6px}.panel{border-radius:24px}.panel .btn{margin-top:12px}
+.bub{position:fixed;z-index:60;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,#fff,var(--k2) 46%,var(--k3));box-shadow:0 3px 8px var(--ks)}
+@media(max-width:900px){.webinar summary{width:46px;padding:0}.lang{width:50px}.switch{width:64px}html[data-theme=light] .switch i{transform:translateX(22px)}.hero .row{gap:12px}.hero .row .btn{padding-inline:10px}.role .go a{padding-inline:13px;min-height:42px}.doc a{min-height:42px;padding:11px 17px}.btn.big{min-height:60px}}
+@media(prefers-reduced-motion:reduce){:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang):hover{transform:none}}
+.nogl .view[data-st=lessons]{-webkit-mask:none;mask:none}
