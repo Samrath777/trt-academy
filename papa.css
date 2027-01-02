@@ -43,3 +43,20 @@ html[data-theme=dark] .book{--pp:#1b160d;--pi:#fff6e2;--ps:#cdbf9f;--pl:#3d3320;
  .turn .row .btn{flex:1 1 100%!important}.marks{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:9px 10px 5px}.vid{min-height:48px;font-size:16px;padding-block:8px}.vid strong{white-space:normal}.marks{position:sticky;bottom:12px;z-index:3;margin-top:16px;gap:8px;flex-wrap:nowrap}.marks .btn{flex:1;padding-inline:10px;font-size:15px;white-space:nowrap}.marks .link{font-size:14.5px;background:var(--bg);border-radius:10px;padding:8px}.book:not(.open) .marks{display:none}
 }
 @media(prefers-reduced-motion:reduce){.bk,.leaf,.cover{transition:none!important}}
+
+/* the whole globe with its headline on one screen; the 3D graphic stands under the video cards */
+.market .slot{margin-top:clamp(10px,2svh,24px)}.market .slot:after{display:none!important}
+@media(min-width:901px){
+ .market .view{height:clamp(330px,calc(100svh - var(--bar) - 290px),760px)}
+ .path .rail{grid-area:5/1/6/3;margin-top:30px}.path .intro>.fine{grid-area:6/1/7/3}.path .slot,.turn .slot{grid-area:7/1/8/3;margin-top:26px}
+ .path+.path{margin-top:12svh}
+}
+@media(max-width:900px){
+ .path .rail{order:4;margin-top:26px}.path .intro>.fine{order:5}.path .slot,.turn .slot{order:6;margin-top:14px}
+}
+#social a{display:flex;align-items:center;justify-content:center;text-align:center}
+@media(min-width:901px){.turn .row,.turn .row:only-of-type{grid-area:4/1/5/3}}
+.market .slot:after{display:block!important;height:5%}
+.market .slot:after{bottom:-1px}
+.eco .view:before{content:'';position:absolute;inset:auto -50vw -1px;height:6%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+@media(min-width:1600px){header .bar,.bar{width:min(1680px,100% - 96px)}}

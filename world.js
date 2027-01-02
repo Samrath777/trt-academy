@@ -204,7 +204,7 @@ function theme(){const dark=root.dataset.theme!=='light';look=LOOK[dark?'dark':'
 // c: what to look at, dir: where the camera stands, R: half height that must fit, A: width to height of the thing shown
 const ST={
  hero:{c:V(0,-.02,0),dir:V(-.16,.08,1),R:2.2,A:1.8,show:[sign]},
- market:{c:V(0,.05,-36),dir:V(.1,.12,1),R:2.95,A:1.1,w:{c:V(0,1.72,-36),dir:V(0,.02,1),R:1.06,A:.1},show:[globe],via:V(3.1,.1,0)},
+ market:{c:V(0,.05,-36),dir:V(.1,.12,1),R:2.95,A:1.1,w:{c:V(0,.05,-36),dir:V(.06,.1,1),R:2.72,A:1.1},show:[globe],via:V(3.1,.1,0)},
  user:{c:V(),dir:V(.24,.26,1),R:1.95,A:1.1,w:{dir:V(0,.24,1),R:1.9,A:.1,yaw:-.24},show:[stair],steps:[0,2],via:V(2,2.5,0)},
  career:{c:V(),dir:V(-.24,.26,1),R:1.95,A:1.1,w:{dir:V(0,.24,1),R:1.9,A:.1,yaw:.24},show:[stair],steps:[3,5]},
  cost:{c:V(0,.12,-116),dir:V(.12,.2,1),R:2.85,A:1.55,w:{c:V(0,-.34,-116),dir:V(0,.2,1),R:2.5,A:.1,yaw:0},show:[costs],via:V(0,3,0)},
@@ -263,7 +263,7 @@ function shot(A,B,u,y,t,dt,sway){
  const L=still?0:1;
  if(sign.visible){sign.userData.spin.rotation.set(Math.sin(t*.5)*.05*L,Math.sin(t*.32)*.34*L+drag.a.hero,Math.sin(t*.4)*.025*L);}
  if(sign2.visible)sign2.userData.spin.rotation.set(0,Math.sin(t*.32)*.34*L+drag.a.end,0);
- if(globe.visible){ball.rotation.set(WIDE()?-.42:.22,(WIDE()?-2.86:-2.5)+Math.sin(t*.13)*.42*L+drag.a.market,0);for(const [m,d] of arcs)m.uniforms.t.value=t+d;const n=ringCoins.count;for(let k=0;k<n;k++){const a=k/n*6.2832+t*.07*L;o3.position.set(Math.cos(a)*3.5,Math.sin(a)*.62+Math.sin(a*3+t*.4*L)*.05,Math.sin(a)*3.35);o3.rotation.set(a*2+t*.5*L,a,t*.3*L+k);o3.scale.setScalar(.1+.045*Math.sin(k*4.7));o3.updateMatrix();ringCoins.setMatrixAt(k,o3.matrix);}ringCoins.instanceMatrix.needsUpdate=true;}
+ if(globe.visible){ball.rotation.set(WIDE()?.3:.22,(WIDE()?-2.9:-2.5)+Math.sin(t*.13)*.42*L+drag.a.market,0);for(const [m,d] of arcs)m.uniforms.t.value=t+d;const n=ringCoins.count;for(let k=0;k<n;k++){const a=k/n*6.2832+t*.07*L;o3.position.set(Math.cos(a)*3.5,Math.sin(a)*.62+Math.sin(a*3+t*.4*L)*.05,Math.sin(a)*3.35);o3.rotation.set(a*2+t*.5*L,a,t*.3*L+k);o3.scale.setScalar(.1+.045*Math.sin(k*4.7));o3.updateMatrix();ringCoins.setMatrixAt(k,o3.matrix);}ringCoins.instanceMatrix.needsUpdate=true;}
  if(stair.visible){const f=A.st.steps?A.st.steps[0]+A.i:0;const on=WIDE(),gi=A.name==='user'?0:3;props.forEach((o,k)=>{const mine=k>=gi&&k<gi+3,n=on?1:clamp(1-Math.abs(f-k)),G=o.userData,up=on?1:ease(clamp(1.45-Math.abs(f-k)*1.38));G.base.visible=on?mine:up>.002;G.hk=mix(G.hk||0,on&&mine&&hi[A.name]===k-gi?1:0,1-Math.exp(-dt*8));G.base.position.y=on?0:G.y-(1-up)*(G.H+2.9);o.scale.setScalar(1+G.hk*.1);o.rotation.y=(1-n)*-.35+Math.sin(t*.5+k)*.06*L*n;o.position.y=n*.04;if(o.userData.turn)o.userData.turn.rotation.z=t*.8*L;if(o.userData.sway)o.rotation.y+=Math.sin(t*.7)*.18*L;if(o.userData.float){o.userData.float.position.y=1.22+Math.sin(t*1.1)*.05*L;o.userData.float.rotation.y=-.38+Math.sin(t*.6)*.16*L;}});}
  if(costs.visible){const grow=still?1:A.name==='cost'?1:clamp((u-.45)*2);piles.forEach((q,k)=>{q.k=mix(q.k,grow,still?1:1-Math.exp(-dt*3.2));q.lift=mix(q.lift,hi.cost===k?1:0,1-Math.exp(-dt*8));q.s.count=Math.max(1,Math.round(q.s.userData.n*q.k));q.g.position.z=q.lift*.9;q.g.rotation.y=q.lift*.6;});}
  if(shelf.visible)books.forEach((b,k)=>{b.k=mix(b.k,hi.pdf===k?1:0,1-Math.exp(-dt*8));b.g.position.y=b.y+b.k*.1;b.g.position.z=Math.abs(k%3-1)*.12+b.k*.95;b.g.rotation.x=-.07*(1-b.k);});
