@@ -62,7 +62,7 @@ function draw(){
 }
 function fit(){
  const w=box.clientWidth,h=box.clientHeight,mid=w/2,r=document.createRange();let half=hero.querySelector('.slot31').clientHeight*.8;   // the symbol is about 1.55 times as wide as its slot is high
- for(const el of hero.querySelectorAll('h1,.hero-subquestion,.actions>*,.webinar-banner:not([hidden]),.motion-toggle:not([hidden])')){r.selectNodeContents(el);
+ for(const el of hero.querySelectorAll('h1,.hero-subquestion,.world>*,.actions>*,.webinar-banner:not([hidden]),.motion-toggle:not([hidden])')){r.selectNodeContents(el);
   for(const b of [...r.getClientRects(),...(el.matches('h1,p')?[]:[el.getBoundingClientRect()])])half=Math.max(half,b.right-mid,mid-b.left);}
  half+=30;box.half=half;free=(mid-half)/(h/2);
  box.hidden=mid-half<110;                                                          // no room at the sides: no liquid

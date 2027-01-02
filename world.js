@@ -226,7 +226,7 @@ function arrange(){const on=WIDE(),unit=n=>{const v=views.find(v=>v.name===n);re
  props.forEach((o,i)=>{const b=o.userData.base,p=stepAt(i);b.position.copy(on?V((i%3-1)*ps,p.y,0):p);b.scale.setScalar(on?.88:1);b.rotation.y=on?views.find(v=>v.name===(i<3?'user':'career')).st.w.yaw:0;});
  piles.forEach((q,i)=>{q.g.position.x=on?(i-1.5)*pc:-3.3+i*2.2;q.g.scale.set(on?1.5:1,1,on?1.5:1);});
  books.forEach((b,i)=>{const c=i%3-1,w=i<3?0:1;b.g.position.x=on?(i-2.5)*pb:c*1.96;b.y=on||w?-1.05:1.5;b.g.rotation.y=on?.05:-c*.1+.06;});planks[1].visible=!on;planks[0].scale.x=on?pb*6/6.3:1;
- core.scale.setScalar(on?1.14:1.08);orbit.rotation.x=on?.42:.74;}
+ core.scale.setScalar(on?.72:.78);orbit.rotation.x=on?.42:.74;}
 let quality=1;
 function size(){W=innerWidth;H=innerHeight;const cap=tier===2?4e6:tier?2.4e6:1.7e6,dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(cap/(W*H)))*quality;renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);composer?.setPixelRatio(dpr);composer?.setSize(W,H);U.res.value.set(W*dpr,H*dpr);measure();wake();}
 

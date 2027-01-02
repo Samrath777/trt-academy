@@ -194,7 +194,11 @@ window.TRT={
 "GG Community": "GG Community",
 "Jagdai Foods": "Jagdai Foods",
 "Follow Global Garner for daily updates": "दैनिक अपडेट के लिए Global Garner को फॉलो करें",
-"Join our official social media channels for the latest news, business updates and learning resources.": "ताज़ा समाचार, बिज़नेस अपडेट और सीखने के संसाधनों के लिए हमारे आधिकारिक सोशल मीडिया चैनलों से जुड़ें।"
+"Join our official social media channels for the latest news, business updates and learning resources.": "ताज़ा समाचार, बिज़नेस अपडेट और सीखने के संसाधनों के लिए हमारे आधिकारिक सोशल मीडिया चैनलों से जुड़ें।",
+"Open the book": "किताब खोलें",
+"Close the book": "किताब बंद करें",
+"All videos": "सभी वीडियो",
+"PDF guides": "PDF गाइड"
 },
 "ta": {
 "Trade Referral Tagging": "டிரேட் ரெஃபரல் டேக்கிங்",
@@ -390,7 +394,11 @@ window.TRT={
 "GG Community": "GG Community",
 "Jagdai Foods": "Jagdai Foods",
 "Follow Global Garner for daily updates": "தினசரி புதுப்பிப்புகளுக்கு Global Garner-ஐ பின்தொடருங்கள்",
-"Join our official social media channels for the latest news, business updates and learning resources.": "சமீபத்திய செய்திகள், வணிகப் புதுப்பிப்புகள் மற்றும் கற்றல் வளங்களுக்கு எங்களின் அதிகாரப்பூர்வ சமூக ஊடக சேனல்களில் இணையுங்கள்."
+"Join our official social media channels for the latest news, business updates and learning resources.": "சமீபத்திய செய்திகள், வணிகப் புதுப்பிப்புகள் மற்றும் கற்றல் வளங்களுக்கு எங்களின் அதிகாரப்பூர்வ சமூக ஊடக சேனல்களில் இணையுங்கள்.",
+"Open the book": "புத்தகத்தைத் திறக்கவும்",
+"Close the book": "புத்தகத்தை மூடவும்",
+"All videos": "அனைத்து வீடியோக்கள்",
+"PDF guides": "PDF வழிகாட்டிகள்"
 },
 "te": {
 "Trade Referral Tagging": "ట్రేడ్ రెఫరల్ ట్యాగింగ్",
@@ -586,7 +594,11 @@ window.TRT={
 "GG Community": "GG Community",
 "Jagdai Foods": "Jagdai Foods",
 "Follow Global Garner for daily updates": "రోజువారీ అప్‌డేట్‌ల కోసం Global Garner‌ను ఫాలో అవ్వండి",
-"Join our official social media channels for the latest news, business updates and learning resources.": "తాజా వార్తలు, వ్యాపార అప్‌డేట్‌లు మరియు అభ్యాస వనరుల కోసం మా అధికారిక సోషల్ మీడియా ఛానళ్లలో చేరండి."
+"Join our official social media channels for the latest news, business updates and learning resources.": "తాజా వార్తలు, వ్యాపార అప్‌డేట్‌లు మరియు అభ్యాస వనరుల కోసం మా అధికారిక సోషల్ మీడియా ఛానళ్లలో చేరండి.",
+"Open the book": "పుస్తకాన్ని తెరవండి",
+"Close the book": "పుస్తకాన్ని మూసివేయండి",
+"All videos": "అన్ని వీడియోలు",
+"PDF guides": "PDF గైడ్‌లు"
 },
 "kn": {
 "Trade Referral Tagging": "ಟ್ರೇಡ್ ರೆಫರಲ್ ಟ್ಯಾಗಿಂಗ್",
@@ -782,7 +794,11 @@ window.TRT={
 "GG Community": "GG Community",
 "Jagdai Foods": "Jagdai Foods",
 "Follow Global Garner for daily updates": "ದೈನಂದಿನ ನವೀಕರಣಗಳಿಗಾಗಿ Global Garner ಅನ್ನು ಫಾಲೋ ಮಾಡಿ",
-"Join our official social media channels for the latest news, business updates and learning resources.": "ಇತ್ತೀಚಿನ ಸುದ್ದಿ, ವ್ಯವಹಾರ ನವೀಕರಣಗಳು ಮತ್ತು ಕಲಿಕಾ ಸಂಪನ್ಮೂಲಗಳಿಗಾಗಿ ನಮ್ಮ ಅಧಿಕೃತ ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಚಾನೆಲ್‌ಗಳನ್ನು ಸೇರಿ."
+"Join our official social media channels for the latest news, business updates and learning resources.": "ಇತ್ತೀಚಿನ ಸುದ್ದಿ, ವ್ಯವಹಾರ ನವೀಕರಣಗಳು ಮತ್ತು ಕಲಿಕಾ ಸಂಪನ್ಮೂಲಗಳಿಗಾಗಿ ನಮ್ಮ ಅಧಿಕೃತ ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಚಾನೆಲ್‌ಗಳನ್ನು ಸೇರಿ.",
+"Open the book": "ಪುಸ್ತಕ ತೆರೆಯಿರಿ",
+"Close the book": "ಪುಸ್ತಕ ಮುಚ್ಚಿರಿ",
+"All videos": "ಎಲ್ಲಾ ವೀಡಿಯೊಗಳು",
+"PDF guides": "PDF ಮಾರ್ಗದರ್ಶಿಗಳು"
 },
 "ml": {
 "Trade Referral Tagging": "ട്രേഡ് റഫറൽ ടാഗിംഗ്",
@@ -978,7 +994,11 @@ window.TRT={
 "GG Community": "GG Community",
 "Jagdai Foods": "Jagdai Foods",
 "Follow Global Garner for daily updates": "ദൈനംദിന അപ്‌ഡേറ്റുകൾക്കായി Global Garner പിന്തുടരൂ",
-"Join our official social media channels for the latest news, business updates and learning resources.": "പുതിയ വാർത്തകൾ, ബിസിനസ് അപ്‌ഡേറ്റുകൾ, പഠന വിഭവങ്ങൾ എന്നിവയ്ക്കായി ഞങ്ങളുടെ ഔദ്യോഗിക സോഷ്യൽ മീഡിയ ചാനലുകളിൽ ചേരുക."
+"Join our official social media channels for the latest news, business updates and learning resources.": "പുതിയ വാർത്തകൾ, ബിസിനസ് അപ്‌ഡേറ്റുകൾ, പഠന വിഭവങ്ങൾ എന്നിവയ്ക്കായി ഞങ്ങളുടെ ഔദ്യോഗിക സോഷ്യൽ മീഡിയ ചാനലുകളിൽ ചേരുക.",
+"Open the book": "പുസ്തകം തുറക്കുക",
+"Close the book": "പുസ്തകം അടയ്ക്കുക",
+"All videos": "എല്ലാ വീഡിയോകളും",
+"PDF guides": "PDF ഗൈഡുകൾ"
 }
 },
 "les": [
@@ -988,7 +1008,8 @@ window.TRT={
 "h": "Short Introduction to GG Prime",
 "p": "Get a short introduction to GG Prime and its key benefits.",
 "img": "l-b-6",
-"c": "GG PRIME INTRODUCTION"
+"c": "GG PRIME INTRODUCTION",
+"g": "GG PRIME INTRODUCTION"
 },
 {
 "n": 2,
@@ -996,7 +1017,8 @@ window.TRT={
 "h": "MLM Professionals vs. MLM People",
 "p": "Understand the mindset difference between recruitment-led activity and building a genuine sales business.",
 "img": "l-a-1",
-"c": "SALES MINDSET"
+"c": "SALES MINDSET",
+"g": "SALES MINDSET"
 },
 {
 "n": 3,
@@ -1004,7 +1026,8 @@ window.TRT={
 "h": "GG Prime Presentation Full",
 "p": "Understand the complete GG Prime concept, business model and opportunities through this detailed presentation.",
 "img": "l-a-2",
-"c": "FULL GG PRIME PRESENTATION"
+"c": "FULL GG PRIME PRESENTATION",
+"g": "FULL GG PRIME PRESENTATION"
 },
 {
 "n": 4,
@@ -1012,7 +1035,8 @@ window.TRT={
 "h": "Why Keep UPOS After Surrender Eligibility?",
 "p": "Understand the distinction between eligibility after surrender and the reasons for retaining UPOS, subject to the applicable terms.",
 "img": "l-a-3",
-"c": "UPOS STRATEGY"
+"c": "UPOS STRATEGY",
+"g": "UPOS STRATEGY"
 },
 {
 "n": 5,
@@ -1020,7 +1044,8 @@ window.TRT={
 "h": "GG Prime Full Concept Video",
 "p": "An extended explanation of the GG Prime concept and the wider business ecosystem.",
 "img": "l-a-4",
-"c": "GG PRIME FULL CONCEPT"
+"c": "GG PRIME FULL CONCEPT",
+"g": "GG PRIME FULL CONCEPT"
 },
 {
 "n": 6,
@@ -1028,7 +1053,8 @@ window.TRT={
 "h": "GG Prime: Rewards Only",
 "p": "Focus on the rewards component and understand the rules behind the benefits.",
 "img": "l-a-5",
-"c": "REWARDS"
+"c": "REWARDS",
+"g": "REWARDS"
 },
 {
 "n": 7,
@@ -1036,7 +1062,8 @@ window.TRT={
 "h": "GG Vendor Benefits",
 "p": "Discover how vendors can use the Global Garner ecosystem to support their business.",
 "img": "c-career-2",
-"c": "VENDOR GROWTH"
+"c": "VENDOR GROWTH",
+"g": "VENDOR GROWTH"
 },
 {
 "n": 8,
@@ -1044,7 +1071,8 @@ window.TRT={
 "h": "Discover the GG Digital Mall",
 "p": "Explore the UPOS digital mall concept and the products and services available in the ecosystem.",
 "img": "l-a-6",
-"c": "DIGITAL MALL"
+"c": "DIGITAL MALL",
+"g": "DIGITAL MALL"
 },
 {
 "n": 9,
@@ -1052,7 +1080,8 @@ window.TRT={
 "h": "User Cashback: All in One",
 "p": "Learn how all GG cashback and rewards work.",
 "img": "c-career-5",
-"c": "ALL CASHBACK & REWARDS"
+"c": "ALL CASHBACK & REWARDS",
+"g": "ALL CASHBACK & REWARDS"
 },
 {
 "n": 10,
@@ -1060,7 +1089,8 @@ window.TRT={
 "h": "How to Use UPOS Without Referral",
 "p": "A short explanation of the UPOS route without relying on referrals.",
 "img": "l-a-7",
-"c": "UPOS WITHOUT REFERRAL"
+"c": "UPOS WITHOUT REFERRAL",
+"g": "UPOS WITHOUT REFERRAL"
 },
 {
 "n": 11,
@@ -1068,7 +1098,8 @@ window.TRT={
 "h": "GG Perks Bill Upload",
 "p": "Learn how to upload eligible bills in GG Perks and understand the linked rewards process.",
 "img": "l-a-9",
-"c": "BILL UPLOAD"
+"c": "BILL UPLOAD",
+"g": "BILL UPLOAD"
 },
 {
 "n": 12,
@@ -1076,7 +1107,8 @@ window.TRT={
 "h": "Vendor Recruitment Partner (VRP) Franchise",
 "p": "Understand the VRP model, vendor onboarding and the business activities of a recruitment partner.",
 "img": "c-career-4",
-"c": "VRP FRANCHISE"
+"c": "VRP FRANCHISE",
+"g": "VRP FRANCHISE"
 },
 {
 "n": 13,
@@ -1084,7 +1116,8 @@ window.TRT={
 "h": "ACP 3.3 Opportunity",
 "p": "Explore the ACP partner opportunity and the role of an ACP in the Global Garner ecosystem.",
 "img": "l-a-8",
-"c": "ACP 3.3"
+"c": "ACP 3.3",
+"g": "ACP 3.3"
 },
 {
 "n": 14,
@@ -1092,7 +1125,8 @@ window.TRT={
 "h": "Global Garner Concept Video",
 "p": "Get a concise webinar overview of the Global Garner business concept.",
 "img": "l-a-10",
-"c": "GLOBAL GARNER CONCEPT"
+"c": "GLOBAL GARNER CONCEPT",
+"g": "GLOBAL GARNER CONCEPT"
 },
 {
 "n": 15,
@@ -1100,7 +1134,8 @@ window.TRT={
 "h": "SaaS Opportunity",
 "p": "Learn how software-as-a-service solutions fit within Global Garner’s business offering.",
 "img": "l-a-11",
-"c": "SAAS SOLUTIONS"
+"c": "SAAS SOLUTIONS",
+"g": "SAAS SOLUTIONS"
 },
 {
 "n": 16,
@@ -1108,7 +1143,8 @@ window.TRT={
 "h": "GG ERP",
 "p": "Get an introduction to the ERP platform and its role in business management.",
 "img": "c-career-3",
-"c": "ENTERPRISE ERP"
+"c": "ENTERPRISE ERP",
+"g": "ENTERPRISE ERP"
 },
 {
 "n": 17,
@@ -1116,7 +1152,8 @@ window.TRT={
 "h": "Live Training & Business Presentation for MLM Leaders",
 "p": "An extended educational session for network-marketing and sales professionals exploring the business model.",
 "img": "l-a-12",
-"c": "LEADERSHIP TRAINING"
+"c": "LEADERSHIP TRAINING",
+"g": "LEADERSHIP TRAINING"
 },
 {
 "n": 18,
@@ -1124,7 +1161,8 @@ window.TRT={
 "h": "Explore Your Why",
 "p": "Explore your WHY, vision and sales mindset with CMD Vikas Rawat.",
 "img": "l-b-8",
-"c": "EXPLORE YOUR WHY"
+"c": "EXPLORE YOUR WHY",
+"g": "EXPLORE YOUR WHY"
 },
 {
 "n": 19,
@@ -1132,7 +1170,8 @@ window.TRT={
 "h": "Live Webinar – 9 December 2026",
 "p": "Watch the recorded evening webinar to revisit the presentation and discussion from that session.",
 "img": "l-b-1",
-"c": "LIVE WEBINAR"
+"c": "LIVE WEBINAR",
+"g": "LIVE WEBINAR"
 },
 {
 "n": 20,
@@ -1140,7 +1179,8 @@ window.TRT={
 "h": "Live Webinar – 24 November 2026",
 "p": "Review the recorded November webinar for the business discussion and presentation.",
 "img": "l-b-2",
-"c": "BUSINESS WEBINAR"
+"c": "BUSINESS WEBINAR",
+"g": "BUSINESS WEBINAR"
 },
 {
 "n": 21,
@@ -1148,7 +1188,8 @@ window.TRT={
 "h": "Discussion with MLM Leaders",
 "p": "Watch the extended discussion with MLM leaders and consider the questions raised about business models.",
 "img": "l-b-3",
-"c": "LEADERSHIP DISCUSSION"
+"c": "LEADERSHIP DISCUSSION",
+"g": "LEADERSHIP DISCUSSION"
 },
 {
 "n": 22,
@@ -1156,7 +1197,8 @@ window.TRT={
 "h": "Webinar Introduction for MLM Professionals",
 "p": "A brief introduction tailored to professionals from MLM and direct-selling backgrounds.",
 "img": "l-b-4",
-"c": "MLM PROFESSIONALS"
+"c": "MLM PROFESSIONALS",
+"g": "MLM PROFESSIONALS"
 },
 {
 "n": 23,
@@ -1164,7 +1206,8 @@ window.TRT={
 "h": "Global Garner Introduction",
 "p": "A short introduction to Global Garner and its business ecosystem.",
 "img": "l-b-5",
-"c": "INTRODUCTION"
+"c": "INTRODUCTION",
+"g": "INTRODUCTION"
 },
 {
 "n": 24,
@@ -1172,7 +1215,8 @@ window.TRT={
 "h": "How Does GG Profit After Giving Cashback?",
 "p": "Understand the explanation of how the business earns while providing eligible cashback and rewards.",
 "img": "l-b-7",
-"c": "CASHBACK ECONOMICS"
+"c": "CASHBACK ECONOMICS",
+"g": "CASHBACK ECONOMICS"
 },
 {
 "n": 25,
@@ -1180,7 +1224,8 @@ window.TRT={
 "h": "ACP Business Opportunity Webinar",
 "p": "An earlier detailed ACP presentation; check the latest official terms before making a decision.",
 "img": "l-b-9",
-"c": "ACP OPPORTUNITY"
+"c": "ACP OPPORTUNITY",
+"g": "ACP OPPORTUNITY"
 },
 {
 "n": 26,
@@ -1188,7 +1233,8 @@ window.TRT={
 "h": "GG 3.3 – Features, Benefits & Updates",
 "p": "Review the GG 3.3 business updates and the features and benefits covered in the presentation.",
 "img": "l-b-10",
-"c": "BUSINESS SYSTEMS"
+"c": "BUSINESS SYSTEMS",
+"g": "BUSINESS SYSTEMS"
 },
 {
 "n": 27,
@@ -1196,7 +1242,8 @@ window.TRT={
 "h": "From Grey to Glory: The Global Garner Story",
 "p": "Discover Global Garner’s journey, background and entrepreneurial story.",
 "img": "l-b-11",
-"c": "THE GG STORY"
+"c": "THE GG STORY",
+"g": "THE GG STORY"
 },
 {
 "n": 28,
@@ -1204,7 +1251,8 @@ window.TRT={
 "h": "Calculator Launch: Eyes to Our Vision",
 "p": "Watch the calculator launch and learn how the business roadmap tools are presented.",
 "img": "l-b-12",
-"c": "BUSINESS CALCULATORS"
+"c": "BUSINESS CALCULATORS",
+"g": "BUSINESS CALCULATORS"
 }
 ],
 "vid": {
@@ -1657,42 +1705,48 @@ window.TRT={
 "t": "7:14",
 "h": "Power of Trade Referral Tagging & Global Garner Introduction",
 "p": "Discover the power of everyday trade and the Global Garner business ecosystem.",
-"img": "c-steps-1"
+"img": "c-steps-1",
+"g": "TRADE & REWARDS"
 },
 {
 "n": 2,
 "t": "14:05",
 "h": "Trade Referral Tagging vs. People Tagging",
 "p": "Understand the difference and why real trade matters.",
-"img": "c-steps-2"
+"img": "c-steps-2",
+"g": "REAL TRADE"
 },
 {
 "n": 3,
 "t": "15 min",
 "h": "Understand the Illustrative Journey: ₹10,000 Regular Spending to ₹1 Crore Income",
 "p": "Illustrative journey; eligibility and terms apply. No guaranteed income.",
-"img": "c-steps-3"
+"img": "c-steps-3",
+"g": "ILLUSTRATIVE JOURNEY"
 },
 {
 "n": 4,
 "t": "9 min",
 "h": "GG Prime vs. My Circle",
 "p": "Understand your options and choose the right path.",
-"img": "c-steps-4"
+"img": "c-steps-4",
+"g": "CHOOSE YOUR PATH"
 },
 {
 "n": 5,
 "t": "21 min",
 "h": "How to Start with GG",
 "p": "Take your first step with confidence.",
-"img": "c-steps-5"
+"img": "c-steps-5",
+"g": "YOUR FIRST STEP"
 },
 {
 "n": 6,
 "t": "48 min",
 "h": "Short GG Prime Introduction",
 "p": "Understand the business model, GG Prime trial and your next steps.",
-"img": "c-steps-6"
+"img": "c-steps-6",
+"g": "GG PRIME INTRODUCTION"
 }
 ],
 "costs": [
