@@ -60,3 +60,7 @@ html[data-theme=dark] .book{--pp:#1b160d;--pi:#fff6e2;--ps:#cdbf9f;--pl:#3d3320;
 .market .slot:after{bottom:-1px}
 .eco .view:before{content:'';position:absolute;inset:auto -50vw -1px;height:6%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 @media(min-width:1600px){header .bar,.bar{width:min(1680px,100% - 96px)}}
+
+.tapglobe{position:relative;z-index:1;display:block;margin:0 auto;min-height:44px;padding:8px 18px;border:0;background:none;color:var(--soft);font:inherit;font-size:16px;font-weight:560;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}.tapglobe:hover{color:var(--ink)}.tapglobe:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-radius:12px}.nogl .tapglobe{display:none}
+.market .slot:after{bottom:43px!important}
+@media(min-width:901px){.market .view{height:clamp(310px,calc(100svh - var(--bar) - 322px),740px)}}
