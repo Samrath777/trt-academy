@@ -112,7 +112,7 @@ const KEYS=Object.keys(base),list=$('.paths');
 const turn=t=>{t%=16;return t<5?0:t<8?(t-5)/3:t<13?1:(16-t)/3;};
 const shape=(drops,more)=>{const q=turn(time+2),r=ease(q);return{round:r,ring:r,[drops]:1-r,...more};};
 const SCENES={
- hero:p=>shape('home',{ry:(p-.5)*.9,rz:(p-.5)*.3}),
+ hero:p=>shape('home',{ry:(p-.5)*.6,ring:0,home:1}),
  market:p=>({r:0,ring:1,dz:0,coil:1,s:1.18,rx:-.5,ry:-.75+p*.9}),
  chain:(p,pin)=>({r:0,chain:1,dz:1.5,fall:pin?span(.15,.33,p):span(.5,.8,p)}),
  loop:(p,pin)=>shape('flow',{dz:1.2,ry:pin?-.35+span(.35,.71,p)*.7:p-.5}),
@@ -121,7 +121,7 @@ const SCENES={
  end:p=>shape('flow',{dz:1.2,ry:(p-.7)*.8})
 };
 const liquid=$('.liquid'),slots=[...document.querySelectorAll('.slot31')].map(el=>{const canvas=document.createElement('canvas');el.append(canvas);
- return{el,canvas,ctx:canvas.getContext('2d'),name:el.dataset.scene,panel:el.closest('.panel'),on:false,w:0,h:0,top:0,cur:{...base,home:1,s:.55,r:.15,rz:.5}};});
+ return{el,canvas,ctx:canvas.getContext('2d'),name:el.dataset.scene,panel:el.closest('.panel'),on:false,w:0,h:0,top:0,cur:{...base,home:1}};});
 
 let H=innerHeight,pin=null,pageY=scrollY,prevY=pageY,time=0,last=0,raf=0,stir=0,half=false,odd=false,pend=0,slow=0;
 addEventListener('scroll',()=>{pageY=scrollY;},{passive:true});   // reading scrollY inside a frame forces a layout
@@ -139,22 +139,22 @@ function drawSlot(s,dt,live){
  const to={...base,...SCENES[s.name](p,pinned)},cur=s.cur,step=live?1-Math.exp(-dt*7.5):1;
  for(const n of KEYS)cur[n]+=(to[n]-cur[n])*step;
  // The camera backs off until symbol and drops fit the slot, whatever its shape.
- const aspect=s.w/s.h,ey=1.95+cur.ring*.95,halfH=Math.max(ey,3.5/aspect),halfW=halfH*aspect;
+ const aspect=s.w/s.h,ey=1.95+cur.round*.95,halfH=Math.max(ey,3.5/aspect),halfW=halfH*aspect;
  camera.aspect=aspect;camera.position.z=halfH/Math.tan(THREE.MathUtils.degToRad(FOV/2));camera.updateProjectionMatrix();
  uniforms.uTime.value=time;shapeLine(cur.round);uniforms.uRad.value=cur.r;uniforms.uStir.value=stir;uniforms.uPulse.value=pulse;
  tube.visible=cur.r>.02;drawDiscs(cur.coil,time*.8);group.scale.setScalar(cur.s);
  group.rotation.set(cur.rx+pointer.y*.14+Math.sin(time*.45)*.05,cur.ry+pointer.x*.26+Math.sin(time*.35)*.12,cur.rz+Math.sin(time*.25)*.03);
  const sum=cur.home+cur.ring+cur.chain+cur.flow||1,wide=halfW>4.6,edge=s.name==='hero'&&liquid&&!liquid.hidden&&liquid.half?liquid.half/s.w*2*halfW:halfW+.1;   // the drops stay between the symbol and the liquid
  for(let i=0;i<N;i++){const d=info[i],u=i/(N-1)-.5;
-  if(wide)v.set(d.side*(edge<halfW?3.45+Math.max(0,edge-3.9)*(i>>1&1):3.7+(halfW-4.3)*d.u),((edge<halfW?((i>>1)+.5)/4:d.w)*2-1)*(halfH-.65),d.z);                  // beside the symbol
-  else v.set((d.u*2-1)*(halfW-.6),d.side*(1.85+Math.max(0,halfH-2.35)*d.w),d.z);           // tall slot: above and below it
-  v.x+=Math.sin(time*d.sp+d.ph)*.14;v.y+=Math.cos(time*d.sp*.8+d.ph)*.16;v.multiplyScalar(cur.home/sum);
+  // six balls in lanes of their own, between the sign and the liquid: they can't reach the sign, the writing or each other
+  const row=i>>1,lane=Math.min(3.4,Math.max(0,Math.min(edge-.75,halfW-.5)-3.85)),shown=wide&&i<6;
+  v.set(d.side*(3.85+[.85,.1,.5][row%3]*lane),(d.side>0?1:-1)*[.95,0,-.95][row%3],0);v.x+=Math.sin(time*d.sp+d.ph)*.06;v.y+=Math.cos(time*d.sp*.8+d.ph)*.09;
   let a=d.ring+time*.25;v.addScaledVector(tmp.set(2.48*Math.cos(a),2.48*Math.sin(a),0),cur.ring/sum);
   const gone=clamp(cur.fall*1.9-Math.abs(u)*1.6);                                          // the chain breaks in the middle first
   v.addScaledVector(tmp.set(u*5.2*(1+gone*.12),Math.cos(u*3)*.5-.3+Math.sin(time*1.1+i*.7)*.1-gone*gone*1.5,gone*(i%3-1)*.5),cur.chain/sum);
   a=d.ring+time*.75;const sn=Math.sin(a),cs=Math.cos(a),q=1+sn*sn;
   v.addScaledVector(tmp.set(2.55*cs/q,3*sn*cs/q,.56*sn+.62),cur.flow/sum);
-  const even=(cur.chain+cur.flow*.8)/sum,size=d.size*(edge<halfW?(i<8?.7:1-cur.home/sum):1)*(1-even)+(small?.17:.13)*even;
+  const even=(cur.chain+cur.flow*.8)/sum,size=shown?[.17,.25,.12][row]:0;
   o3.position.copy(v);o3.scale.setScalar(Math.max(1e-4,size*cur.dz*(1-(cur.ring/sum)*.35)*(1-gone*gone*cur.chain/sum)));o3.updateMatrix();drops.setMatrixAt(i,o3.matrix);}
  drops.instanceMatrix.needsUpdate=true;
  renderer.setViewport(0,0,s.w,s.h);renderer.setScissor(0,0,s.w,s.h);renderer.render(scene,camera);

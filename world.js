@@ -228,7 +228,7 @@ function arrange(){const on=WIDE(),unit=n=>{const v=views.find(v=>v.name===n);re
  books.forEach((b,i)=>{const c=i%3-1,w=i<3?0:1;b.g.position.x=on?(i-2.5)*pb:c*1.96;b.y=on||w?-1.05:1.5;b.g.rotation.y=on?.05:-c*.1+.06;});planks[1].visible=!on;planks[0].scale.x=on?pb*6/6.3:1;
  core.scale.setScalar(on?.72:.78);orbit.rotation.x=on?.42:.74;}
 let quality=1;
-function size(){W=innerWidth;H=innerHeight;const cap=tier===2?4e6:tier?2.4e6:1.7e6,dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(cap/(W*H)))*quality;renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);composer?.setPixelRatio(dpr);composer?.setSize(W,H);U.res.value.set(W*dpr,H*dpr);measure();wake();}
+function size(){W=innerWidth;H=renderer.domElement.clientHeight||innerHeight;const cap=tier===2?4e6:tier?2.4e6:1.7e6,dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(cap/(W*H)))*quality;renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);composer?.setPixelRatio(dpr);composer?.setSize(W,H);U.res.value.set(W*dpr,H*dpr);measure();wake();}
 
 /* ---------- camera ---------- */
 const pose=(v,k)=>{const s=WIDE()&&v.st.w?{...v.st,...v.st.w}:v.st,c=s.c.clone();let R=s.R;if(s.steps&&WIDE()){c.set(0,1.02,-76);}else if(s.steps){const i=s.steps[0]+v.i;const a=stepAt(Math.floor(i)),b=stepAt(Math.min(5,Math.ceil(i)));c.copy(a.lerp(b,i%1)).add(V(0,1.02,-76));}
@@ -291,7 +291,7 @@ for(const v of views){const k=v.name;if(!(k in drag.a))continue;v.el.classList.a
 const ecoBox=document.querySelector('.view[data-st=eco]');
 labels.forEach(l=>{l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ecoStop=true;});l.addEventListener('pointerleave',()=>ecoStop=false);});
 addEventListener('trt:hi',e=>{hi=e.detail||{};wake();});
-addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{if(innerWidth!==W||Math.abs(innerHeight-H)>90||!phone)size();});document.addEventListener('visibilitychange',wake);rails.user?.addEventListener('scroll',wake,{passive:true});rails.career?.addEventListener('scroll',wake,{passive:true});
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{if(innerWidth!==W||renderer.domElement.clientHeight!==H)size();else{measure();wake();}});document.addEventListener('visibilitychange',wake);rails.user?.addEventListener('scroll',wake,{passive:true});rails.career?.addEventListener('scroll',wake,{passive:true});
 new ResizeObserver(()=>{measure();wake();}).observe(document.querySelector('main'));
 new MutationObserver(()=>{theme();render(performance.now(),.016);wake();}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 canvas.addEventListener('webglcontextlost',()=>root.classList.add('nogl'));

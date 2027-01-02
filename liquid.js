@@ -25,12 +25,12 @@ float map(vec3 p){float t=uTime,d;
   d=smin(d,rope(p,vec2(-.02,-Y+2.),vec2(.1+.04*sin(t*.5),-Y+2.85+.14*sin(t*.41)),.2,.13),.3);
   d=smin(d,ball(p,.66+.03*sin(t*.7),-Y+1.72+.16*sin(t*.46),.16),.22);
   return smin(d,ball(p,.42,-Y+2.4+.1*sin(t*.55+2.),.085),.14);}
- d=ball(p,-.14,Y+.06,.86+.03*sin(t*.4));
- d=smin(d,ball(p,.34+.04*sin(t*.5),Y-.32,.36),.45);
+ d=ball(p,-.3,Y-.78,.6+.02*sin(t*.4));
+ d=smin(d,ball(p,.14+.03*sin(t*.5),Y-1.05,.3),.4);
  float e=ball(p,-.2,-Y+.98+.05*sin(t*.45),.66);e=smin(e,ball(p,.2,-Y+.72,.34+.02*sin(t*.6)),.4);
- d=smin(d,e,.3);d=smin(d,rope(p,vec2(.17,Y-.7),vec2(.1,-Y+1.4),.17,.2+.02*sin(t*.8)),.36);
- d=smin(d,ball(p,.66+.03*sin(t*.5+1.),Y-1.22+.15*sin(t*.42),.17),.24);
- return min(d,ball(p,.52,Y-1.72+.1*sin(t*.6+1.),.095));}
+ d=smin(d,e,.3);d=smin(d,rope(p,vec2(.13,Y-1.15),vec2(.1,-Y+1.4),.17,.2+.02*sin(t*.8)),.36);
+ d=smin(d,ball(p,.6+.03*sin(t*.5+1.),Y-1.5+.1*sin(t*.42),.14),.2);
+ return min(d,ball(p,.56,Y-.86+.06*sin(t*.6+1.),.085));}
 vec3 room(vec3 r){                                                                 // soft light panels to reflect
  float top=smoothstep(.35,.95,r.y),a=smoothstep(.34,.0,abs(r.x+.62))*smoothstep(-.5,.35,r.y),b=smoothstep(.2,.0,abs(r.x-.72))*smoothstep(-.7,.1,r.y),low=smoothstep(-.25,-.95,r.y);
  return uBack+vec3(1.)*(top*1.9+a*1.35+b*.9)+uB*low*.4+uB*.28*(.5+.5*r.y);}
@@ -55,14 +55,15 @@ if(gl&&box){
  box.append(canvas);
 }
 function draw(){
- if(!canvas.width)return;
+ if(!canvas.width||box.hidden)return;
  const [a,b,c]=LOOKS[root.dataset.theme==='light'?'light':'dark'];
  gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(U.uSize,canvas.width,canvas.height);gl.uniform1f(U.uTime,time);gl.uniform1f(U.uFree,free);gl.uniform1f(U.uStrip,strip);
  gl.uniform3fv(U.uA,a);gl.uniform3fv(U.uB,b);gl.uniform3fv(U.uBack,c);gl.drawArrays(gl.TRIANGLES,0,3);
 }
 function fit(){
- const w=box.clientWidth,h=box.clientHeight,mid=w/2,r=document.createRange();let half=hero.querySelector('.slot31').clientHeight*.8;   // the symbol is about 1.55 times as wide as its slot is high
- for(const el of hero.querySelectorAll('h1,.hero-subquestion,.world>*,.actions>*,.webinar-banner:not([hidden]),.motion-toggle:not([hidden])')){r.selectNodeContents(el);
+ const sub=hero.querySelector('.hero-subquestion').getBoundingClientRect();box.style.top=Math.ceil(sub.bottom-box.parentNode.getBoundingClientRect().top+8)+'px';   // starts under the writing
+ const w=box.clientWidth,h=box.clientHeight,mid=w/2,r=document.createRange();let half=hero.querySelector('.slot31').clientHeight*1.12;   // the symbol is about 1.55 times as wide as its slot is high
+ for(const el of hero.querySelectorAll('.world>*,.actions>*,.webinar-banner:not([hidden]),.motion-toggle:not([hidden])')){r.selectNodeContents(el);
   for(const b of [...r.getClientRects(),...(el.matches('h1,p')?[]:[el.getBoundingClientRect()])])half=Math.max(half,b.right-mid,mid-b.left);}
  half+=30;box.half=half;free=(mid-half)/(h/2);
  box.hidden=mid-half<110;                                                          // no room at the sides: no liquid
