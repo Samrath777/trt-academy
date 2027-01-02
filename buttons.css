@@ -4,7 +4,7 @@
  --s1:#3a3120;--s2:#241e12;--s3:#17130b;--se:#6a4612;--ss:rgba(0,0,0,.7);--si:#fffaf0;--sg:.16;--sr:rgba(245,189,79,.34)}
 html[data-theme=light]{--k1:#4d80ff;--k2:#1c55f5;--k3:#0b3dd2;--ke:#062885;--ks:rgba(17,73,242,.36);--ki:#fff;--kg:.5;
  --s1:#fff;--s2:#f4f8ff;--s3:#dde8ff;--se:#a5bdf0;--ss:rgba(24,66,170,.22);--si:#081530;--sg:.95;--sr:rgba(17,73,242,.2)}
-:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang,.play,#nums button[aria-current]){
+:is(.btn,.round,.tabs button,.doc a.me,.role .go a:first-child,.play,#nums button[aria-current]){
  --a:var(--s1);--b:var(--s2);--c:var(--s3);--e:var(--se);--sh:var(--ss);--g:var(--sg);--rim:var(--sr);
  position:relative;isolation:isolate;border:0;border-radius:999px;color:var(--si);text-decoration:none;
  background:radial-gradient(70px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,var(--hl,0)),transparent 72%),linear-gradient(180deg,var(--a),var(--b) 48%,var(--c));
@@ -12,13 +12,13 @@ html[data-theme=light]{--k1:#4d80ff;--k2:#1c55f5;--k3:#0b3dd2;--ke:#062885;--ks:
  transform:perspective(520px) translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
  transition:transform .65s var(--spring),box-shadow .65s var(--spring);touch-action:manipulation;user-select:none}
 :is(.btn:not(.line),.tabs button[aria-pressed=true],.doc a.me,.play,#nums button[aria-current]){--a:var(--k1);--b:var(--k2);--c:var(--k3);--e:var(--ke);--sh:var(--ks);--g:var(--kg);--rim:transparent;color:var(--ki)}
-:where(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang,.play,#nums button){--d:6px}
+:where(.btn,.round,.tabs button,.doc a.me,.role .go a:first-child,.play,#nums button){--d:6px}
 .play{position:absolute!important}
 /* the gloss on top of the bubble */
-:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang,.play)::before{content:'';position:absolute;z-index:-1;left:10px;right:10px;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,var(--g)),rgba(255,255,255,0));opacity:.62;pointer-events:none}
+:is(.btn,.round,.tabs button,.doc a.me,.role .go a:first-child,.play)::before{content:'';position:absolute;z-index:-1;left:10px;right:10px;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,var(--g)),rgba(255,255,255,0));opacity:.62;pointer-events:none}
 .round::before{left:18%;right:18%;top:5%}
-@media(hover:hover){:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang):hover{--hl:.3;transform:perspective(520px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.035);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 1px rgba(255,255,255,calc(var(--g)*.9)),inset 0 -4px 7px rgba(0,0,0,.13),0 calc(var(--d) + 3px) 0 var(--e),0 calc(var(--d) + 18px) 30px var(--sh)}}
-:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang):active{transition-duration:.07s;transform:perspective(520px) translateY(var(--d)) scale(1.02,.94);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 8px rgba(0,0,0,.28),0 0 0 var(--e),0 3px 8px var(--sh)}
+@media(hover:hover){:is(.btn,.round,.tabs button,.doc a.me,.role .go a:first-child):hover{--hl:.3;transform:perspective(520px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.035);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 1px rgba(255,255,255,calc(var(--g)*.9)),inset 0 -4px 7px rgba(0,0,0,.13),0 calc(var(--d) + 3px) 0 var(--e),0 calc(var(--d) + 18px) 30px var(--sh)}}
+:is(.btn,.round,.tabs button,.doc a.me,.role .go a:first-child):active{transition-duration:.07s;transform:perspective(520px) translateY(var(--d)) scale(1.02,.94);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 8px rgba(0,0,0,.28),0 0 0 var(--e),0 3px 8px var(--sh)}
 .btn{min-height:50px;padding:12px 24px;margin-bottom:6px}.btn.big{--d:8px;min-height:62px;padding:16px 32px}.row{gap:16px 14px}
 .link{--d:5px;margin-top:20px;padding:10px 20px 10px 15px;min-height:44px;border:0}
 .role .go{gap:13px;padding-bottom:5px}.role .go a{--d:4px;padding:8px 16px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1.2}.role .go a:hover{text-decoration:none}
@@ -35,5 +35,5 @@ html[data-theme=light]{--k1:#4d80ff;--k2:#1c55f5;--k3:#0b3dd2;--ke:#062885;--ks:
 .banner .btn{margin-bottom:6px}.panel{border-radius:24px}.panel .btn{margin-top:12px}
 .bub{position:fixed;z-index:60;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,#fff,var(--k2) 46%,var(--k3));box-shadow:0 3px 8px var(--ks)}
 @media(max-width:900px){.webinar summary{width:46px;padding:0}.lang{width:50px}.switch{width:64px}html[data-theme=light] .switch i{transform:translateX(22px)}.hero .row{gap:12px}.hero .row .btn{padding-inline:10px}.role .go a{padding-inline:13px;min-height:42px}.doc a{min-height:42px;padding:11px 17px}.btn.big{min-height:60px}}
-@media(prefers-reduced-motion:reduce){:is(.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang):hover{transform:none}}
+@media(prefers-reduced-motion:reduce){:is(.btn,.round,.tabs button,.doc a.me,.role .go a:first-child):hover{transform:none}}
 .nogl .view[data-st=lessons]{-webkit-mask:none;mask:none}

@@ -13,7 +13,7 @@ $('#social').innerHTML=D.social.map(([n,u])=>`<a href="${esc(u)}" target="_blank
 
 /* the 3D answers what you point at */
 const hi=(k,sel)=>$$(sel).forEach((el,i)=>{const on=()=>dispatchEvent(new CustomEvent('trt:hi',{detail:{[k]:i}})),off=()=>dispatchEvent(new CustomEvent('trt:hi',{detail:{}}));el.addEventListener('pointerenter',on);el.addEventListener('pointerleave',off);el.addEventListener('focusin',on);el.addEventListener('focusout',off);});
-hi('cost','.role');hi('pdf','.doc');hi('eco','.eco-node');
+hi('cost','.role');hi('user','#user-steps .step');hi('career','#career-steps .step');hi('pdf','.doc');hi('eco','.eco-node');
 
 /* lesson wall */
 {const w=$('#lessons'),cs=$$('.lesson',w),ns=$$('#nums button');let at=-1,q=false;
@@ -50,6 +50,6 @@ $('#pl').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!
  const mt=$('#motionToggle');mt.hidden=!reduced.matches;mt.addEventListener('click',()=>{const on=mt.getAttribute('aria-pressed')!=='true';mt.setAttribute('aria-pressed',String(on));mt.textContent=on?'Pause animation':'Play animation';},true);}
 })();
 /* buttons lean to the pointer and let go of a few bubbles when pressed */
-(()=>{const S='.btn,.round,.tabs button,.doc a,#social a,.role .go a,.link,.webinar summary,.lang',calm=matchMedia('(prefers-reduced-motion:reduce)');let on=null;const rest=b=>['--mx','--my','--rx','--ry'].forEach(k=>b.style.removeProperty(k));
+(()=>{const S='.btn,.round,.tabs button,.doc a.me,.role .go a:first-child',calm=matchMedia('(prefers-reduced-motion:reduce)');let on=null;const rest=b=>['--mx','--my','--rx','--ry'].forEach(k=>b.style.removeProperty(k));
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest?.(S);if(on&&on!==b)rest(on);on=b||null;if(!b||calm.matches)return;const r=b.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));b.style.setProperty('--mx',(x*100).toFixed(1)+'%');b.style.setProperty('--my',(y*100).toFixed(1)+'%');b.style.setProperty('--rx',((.5-y)*16).toFixed(1)+'deg');b.style.setProperty('--ry',((x-.5)*Math.min(16,1500/r.width)).toFixed(1)+'deg');},{passive:true});
 addEventListener('pointerdown',e=>{const b=e.target.closest?.(S+',.step,.lesson,.switch');if(!b||calm.matches||e.button)return;const host=b.closest('dialog')||document.body,x=e.clientX,y=e.clientY;for(let i=0;i<7;i++){const s=document.createElement('i'),d=5+Math.random()*10,a=-Math.PI*(.12+.76*(i+.5)/7),l=30+Math.random()*42;s.className='bub';s.setAttribute('aria-hidden','true');s.style.cssText=`width:${d}px;height:${d}px;left:${x-d/2}px;top:${y-d/2}px`;host.append(s);s.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${Math.cos(a)*l}px,${Math.sin(a)*l}px) scale(1)`,opacity:1,offset:.6,easing:'ease-in'},{transform:`translate(${Math.cos(a)*l*1.1}px,${Math.sin(a)*l-14}px) scale(1.3)`,opacity:0}],{duration:520+Math.random()*180,easing:'cubic-bezier(.15,.8,.3,1)'}).finished.finally(()=>s.remove());}},{passive:true});})();
