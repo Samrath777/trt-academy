@@ -1,3 +1,5 @@
+/* a picture that fails to arrive is asked for again, up to four times */
+addEventListener('error',e=>{const i=e.target;if(i?.tagName!=='IMG')return;const n=+(i.dataset.again||0);if(n>3)return;i.dataset.again=n+1;setTimeout(()=>{i.loading='eager';i.src=i.src.split('?')[0]+'?again='+(n+1);},500*(n+1)*(n+1));},true);
 (()=>{
 const root=document.documentElement,$=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],D=window.TRT,reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
