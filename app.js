@@ -17,7 +17,7 @@ hi('cost','.role');hi('user','#user-steps .step');hi('career','#career-steps .st
 
 /* lesson wall */
 {const w=$('#lessons'),cs=$$('.lesson',w),ns=$$('#nums button');let at=-1,q=false;
- const turn=()=>{q=false;const mid=w.scrollLeft+w.clientWidth/2;let best=0,bd=1e9;for(let i=0;i<cs.length;i++){const c=cs[i],d=(c.offsetLeft+c.offsetWidth/2-mid)/c.offsetWidth,a=Math.abs(d);if(a<bd){bd=a;best=i;}if(a<5&&!reduced.matches){const k=Math.max(-2.4,Math.min(2.4,d));c.style.setProperty('--r',(-k*17).toFixed(2)+'deg');c.style.setProperty('--z',(k*k*34-40*(1-Math.min(1,a))*-1).toFixed(1)+'px');}}
+ const turn=()=>{q=false;const mid=w.scrollLeft+w.clientWidth/2;let best=0,bd=1e9;for(let i=0;i<cs.length;i++){const c=cs[i],d=(c.offsetLeft+c.offsetWidth/2-mid)/c.offsetWidth,a=Math.abs(d);if(a<bd){bd=a;best=i;}if(a<5&&!reduced.matches){const k=Math.max(-2.4,Math.min(2.4,d));c.style.setProperty('--r',(-k*8).toFixed(2)+'deg');c.style.setProperty('--z','0px');}}
   if(best!==at){cs[at]?.classList.remove('on');ns[at]?.removeAttribute('aria-current');at=best;cs[at].classList.add('on');ns[at].setAttribute('aria-current','true');}};
  const go=i=>{const c=cs[Math.max(0,Math.min(cs.length-1,i))];w.scrollTo({left:c.offsetLeft+c.offsetWidth/2-w.clientWidth/2,behavior:reduced.matches?'auto':'smooth'});};
  w.addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(turn);}},{passive:true});addEventListener('resize',turn);ns.forEach((b,i)=>b.addEventListener('click',()=>go(i)));$('#prev').addEventListener('click',()=>go(at-1));$('#next').addEventListener('click',()=>go(at+1));
@@ -43,9 +43,25 @@ $('#pl').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!
  b.addEventListener('click',()=>{if(!document.startViewTransition||reduced.matches){flip();return;}const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
   document.startViewTransition(async()=>{flip();await new Promise(f=>setTimeout(f,40));}).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:620,easing:'cubic-bezier(.5,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});});sync();}
 
+/* the lesson in focus grows, the others step back; it stays chosen across the gaps so nothing flickers */
+{const w=$('#lessons'),cs=$$('.lesson',w);let over=null,key=null;
+ const show=()=>{const b=over||key||$('.lesson.on',w)||cs[0];cs.forEach(c=>c.classList.toggle('big',c===b));};
+ w.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.lesson');if(c&&c!==over){over=c;show();}});
+ w.addEventListener('pointerleave',()=>{over=null;show();});
+ w.addEventListener('focusin',e=>{const c=e.target.closest('.lesson');key=c&&c.matches(':focus-visible')?c:null;if(key){over=null;key.scrollIntoView({inline:'center',block:'nearest',behavior:reduced.matches?'auto':'smooth'});}show();});
+ w.addEventListener('focusout',()=>{key=null;show();});
+ w.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){over=key=null;show();}});
+ let was=null;const mo=new MutationObserver(()=>{const c=$('.lesson.on',w);if(c!==was){was=c;show();}});cs.forEach(c=>mo.observe(c,{attributes:true,attributeFilter:['class']}));show();}
+
+/* headlines and taglines grow until they fill the width of the page, in as few lines as read well */
+const fit=()=>{const ph=innerWidth<=900,go=(q,min,max,cap=6)=>$$(q).forEach(e=>{const W=e.parentElement.closest('.wrap,.market,.copy')&&e.clientWidth;if(!W)return;if(e.childElementCount===0&&/\d-[a-z]/.test(e.textContent))e.firstChild.data=e.textContent.replace(/(\d-)([a-z])/g,'$1\u2060$2');const s=e.style;s.whiteSpace='nowrap';s.width='max-content';s.maxWidth='none';s.fontSize='100px';const w=e.offsetWidth;s.whiteSpace=s.width=s.maxWidth='';
+  let n=1,f=0;for(;n<=cap;n++){f=W/w*100*n*(n>1?.985:.995);if(f>=min||n===cap)break;}f=Math.min(f,max);s.textWrap=n>1?'balance':'';s.fontSize=f+'px';const lh=()=>parseFloat(getComputedStyle(e).lineHeight);for(let i=0;i<40&&(e.offsetHeight>n*lh()+4||e.scrollWidth>e.clientWidth+1);i++)s.fontSize=(f*=.985)+'px';});
+ const u=innerWidth/100;go('.head h2:not(#eco-t),.lessons .head h3,.cost h2,.pdf h2,.end h2,#eco-t>*',ph?30:3*u,ph?60:8.2*u);go('.calc strong',ph?30:3*u,ph?44:6.6*u);go('.figure',ph?40:60,ph?90:14*u);go('.path h3',ph?30:3*u,ph?56:6*u);if(ph)$$('.lead,.cap,.path .intro>p:not(.kick,.price,.cta,.fine)').forEach(e=>e.style.fontSize=e.style.textWrap='');else go('.lead,.cap,.path .intro>p:not(.kick,.price,.cta,.fine)',Math.max(19,1.32*u),2.7*u);};
+{let w=0;const again=()=>{if(innerWidth!==w){w=innerWidth;fit();}};again();addEventListener('resize',again);document.fonts?.ready.then(fit);document.fonts?.addEventListener?.('loadingdone',()=>setTimeout(fit));new MutationObserver(()=>{fit();for(const d of [250,900,2500])setTimeout(fit,d);}).observe(root,{attributes:true,attributeFilter:['lang']});}
+
 /* arrivals, count-up, menu marker, motion button */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('in');}}),{rootMargin:'0px 0px -8% 0px'});$$('.head>*,.market .copy>*,.intro>*,.step,.cost .copy>*,.pdf .copy>*,.end .copy>*').forEach(e=>{e.classList.add('rise');io.observe(e);});
- const c=$('#count');if(!reduced.matches){const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1500),k=1-(1-p)**4;c.textContent='$'+(63.2*k).toFixed(1);if(p<1)requestAnimationFrame(f);})(t0);},{threshold:.6});o.observe(c);}
+ const c=$('#count');if(!reduced.matches){const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();c.style.minWidth=c.offsetWidth/parseFloat(getComputedStyle(c).fontSize)+'em';const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1500),k=1-(1-p)**4;c.textContent='$'+(63.2*k).toFixed(1);if(p<1)requestAnimationFrame(f);})(t0);},{threshold:.6});o.observe(c);}
  const ls=$$('header nav a'),so=new IntersectionObserver(es=>es.forEach(e=>{const a=ls.find(a=>a.hash==='#'+e.target.id);if(a)e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');}),{rootMargin:'-45% 0px -50% 0px'});ls.forEach(a=>so.observe($(a.hash)));
  const mt=$('#motionToggle');mt.hidden=!reduced.matches;mt.addEventListener('click',()=>{const on=mt.getAttribute('aria-pressed')!=='true';mt.setAttribute('aria-pressed',String(on));mt.textContent=on?'Pause animation':'Play animation';},true);}
 })();

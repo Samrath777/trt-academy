@@ -30,3 +30,44 @@ h2{font-size:clamp(30px,3.3vw,52px)}h3{font-size:clamp(24px,2vw,32px)}.wrap{widt
  .role{grid-template-columns:1fr auto;padding:18px 0}.role>b{grid-column:1}.role>div{grid-column:1}.role .go{grid-column:2;grid-row:1/3;flex-direction:column;align-items:flex-end;gap:10px}.role .go a:last-child{font-size:14px}
  #pdfs{display:block;margin-top:20px}.eco .view{height:42svh}#nodes{gap:0 18px}.eco-node{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0;text-align:left;font-size:15px;font-weight:560}.foot{padding-top:24px}.end{padding-inline:18px}
 }
+
+/* ---- full width: every headline runs across the page, its scene and its points sit below and fill the same width ---- */
+.wrap,.market{width:min(1680px,100% - 96px)}
+.copy,.path .intro{min-width:0}
+.head h2,.lessons h3,.two h2,.lead,.fine,.cap,.say{max-width:none}.head h2,.cost h2,.pdf h2,.end h2,.lessons h3,.two h2,.path h3,.figure{line-height:1.04}
+.lead,.cap,.path .intro>p:not(.kick,.price,.cta,.fine){max-width:none;text-wrap:pretty;line-height:1.38;margin-top:22px}
+.fine{margin-top:28px;font-size:14.5px}
+.kick{font-size:17px;margin-bottom:14px}
+.head{padding-top:15svh}
+.market{display:block;padding-block:12svh 0}.figure{white-space:nowrap}.figure span+span{display:inline;font-size:1em}.figure #count{display:inline-block}
+.cap{color:var(--ink);margin-top:14px}.market .view{height:min(62svh,620px);min-height:0}.market .slot:after{display:block!important;content:'';position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.market .copy,.market .slot{width:100%}.market{display:flex;flex-direction:column;align-items:stretch;gap:0}.market .copy{display:contents}.market .slot{order:1;margin-top:10px}.say{order:2;display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:8px;padding-top:26px;border-top:1px solid var(--line);font-size:clamp(20px,1.65vw,29px);line-height:1.35}.say strong{margin:0}.market .fine{order:3}
+.path{margin-top:11svh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 56px;align-items:end}.path+.path{margin-top:19svh}.path .copy,.path .intro{display:contents}
+.path .intro>.kick{grid-area:1/1/2/3}.path h3{grid-area:2/1}.path .price{grid-area:2/2;margin:0;display:block;border-left:1px solid var(--line);padding-left:28px}.price strong{display:block;line-height:1;font-size:clamp(46px,5vw,92px)}.path .price span{display:block;max-width:none;margin-top:10px;font-size:17px}
+.path .intro>p:not(.kick,.price,.cta,.fine){grid-area:3/1/4/3}.path .cta{grid-area:4/1;margin:26px 0 0;font-size:20px;align-self:center}.path .row{grid-area:4/2;margin:26px 0 0;justify-content:flex-end}.path .row:only-of-type{justify-self:end}
+.path .slot,.turn .slot{grid-area:5/1/6/3;margin-top:22px}.path .view{height:min(50svh,480px);min-height:0}.path .slot:after{height:70px}.path .rail{grid-area:6/1/7/3}.path .intro>.fine{grid-area:7/1/8/3}
+.step strong{font-size:clamp(19px,1.45vw,25px)}.step .txt>span{font-size:clamp(15px,1.1vw,18px)}
+.cost{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:17svh}.cost .copy{display:contents}.cost .slot{order:1;margin-top:10px}.cost .view{height:min(50svh,500px)}#costs{order:2;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.role{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:24px 16px 8px;border:0}.role+.role{border-left:1px solid var(--line)}.role>b{font-size:20px}.role>div{flex:1}.role>div strong{font-size:clamp(32px,2.9vw,50px)}.role small{font-size:15.5px;margin-top:4px}.role .go{align-items:center;gap:12px;margin-top:10px;font-size:15.5px}.role:hover,.role:focus-within{padding-inline:16px}
+.lessons .head{padding-top:17svh}
+.pdf{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:17svh}.pdf .copy{display:contents}.pdf .kick{align-self:auto}.pdf .lead{align-self:auto}.pdf .slot{order:1;margin-top:20px}.pdf .view{height:min(46svh,440px)}#pdfs{order:2;margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}.pdf>.copy>.fine{order:3}.doc h3{font-size:clamp(19px,1.45vw,25px)}.doc p{font-size:clamp(15px,1.05vw,18px)}
+.calc a>span:first-child{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:20px 48px;flex-wrap:wrap}.calc strong{font-size:clamp(40px,4.6vw,84px)}.calc span span{font-size:clamp(18px,1.5vw,26px);margin:0}
+.two{text-align:left}.two h2{margin:0;font-size:inherit}.two h2>*{display:block}.two .lead{max-width:none;margin:22px 0 0;font-size:inherit}
+.eco .slot{margin-top:0;overflow:clip}.eco .view{width:100%;height:min(96svh,49vw)}.eco-node{font-size:clamp(15px,1.15vw,20px)}
+.foot{text-align:left}.foot>p:first-child{justify-content:space-between;font-size:clamp(20px,2vw,34px);padding-top:24px;border-top:1px solid var(--line)}.foot .fine{margin-inline:0}
+.end{text-align:left;padding:13svh 0 30px;border-top:0;margin-top:0}.end>.copy{width:min(1680px,100% - 96px);margin-inline:auto}#social{display:flex;gap:14px}#social a{flex:1 1 auto;text-align:center;justify-content:center;font-size:clamp(16px,1.2vw,20px);padding:16px 18px}
+@media(max-width:900px){
+ .wrap,.market,.end>.copy{width:calc(100% - 36px)}.kick{font-size:15.5px;margin-bottom:10px}.lead,.cap,.path .intro>p:not(.kick,.price,.cta,.fine),.two .lead{font-size:18px;margin-top:16px}
+ .head,.lessons .head,.eco .head{padding-top:12svh}.market{padding:8svh 0 0;gap:0}.market .slot{order:1;margin:6px -18px 0;width:100vw}.market .view{height:96vw;max-height:60svh}.market .slot:after{height:12%}.say{grid-template-columns:1fr;gap:14px;font-size:19px;padding-top:20px}
+ .path{display:grid;grid-template-columns:minmax(0,1fr);margin-top:8svh}.path+.path{margin-top:13svh}.path .intro>*,.path .rail,.path .slot,.turn .slot{grid-area:auto!important}.path .price{border:0;padding:0;margin-top:22px;order:1}.price strong{font-size:15vw}.path .cta{order:2;margin-top:18px}.path .row{order:3;justify-content:flex-start;justify-self:stretch!important;margin-top:16px}.path .row .btn{flex:1 1 140px}.path .slot,.turn .slot{order:4;margin:8px -18px 0}.path .view{height:78vw;max-height:46svh;min-height:0}.path .rail{order:5;display:flex;margin:14px -18px 0;grid-column:1}.path .intro>.fine{order:6}
+ .cost,.pdf{padding-top:13svh}.cost .slot,.pdf .slot{order:1;margin:8px -18px 0}.cost .view{height:72vw;max-height:44svh;min-height:0}.pdf .view{height:88vw;max-height:52svh;min-height:0}
+ #costs{display:block}.role{display:grid;text-align:left;align-items:center;padding:20px 0}.role+.role{border-left:0;border-top:1px solid var(--line)}.role>div strong{font-size:32px}.role small{font-size:15px}.role .go{align-items:flex-end;margin:0}.role:hover,.role:focus-within{padding-inline:0}
+ #pdfs{display:block}.calc a>span:first-child{display:block}.calc strong{font-size:8.6vw}.calc span span{margin-top:8px}
+ .eco .view{height:100vw;max-height:64svh}.eco-node{font-size:15.5px}.foot>p:first-child{font-size:20px}.foot .btn{flex:1 1 100%}.end{padding-inline:0}#social a{flex:1 1 40%;padding:14px 12px}
+}
+
+/* the video in focus is big, the rest step back: under the mouse, under the keyboard, otherwise the one in the middle */
+.lesson{scale:.86;opacity:.9;will-change:auto;transform-origin:50% 50%;transition:scale .42s var(--ease),opacity .3s,border-color .25s,box-shadow .42s var(--ease)}.lesson:hover,.lesson.on{border-color:var(--line)}.lesson.big{scale:1.12;opacity:1;z-index:2;border-color:var(--accent);box-shadow:0 26px 54px var(--ss)}.wall{padding-block:64px 72px}.lessons .view{padding:18px 0 10px}
+.calc strong{flex:0 0 100%;min-width:0}
+@media(max-width:900px){.path .row .btn{white-space:nowrap;padding-inline:10px;gap:8px}.path .row .btn span{white-space:nowrap}.lesson{scale:.84}.lesson.big{scale:1.05}.wall{padding-block:34px 44px;gap:0}}
+@media(prefers-reduced-motion:reduce){.lesson{transition:none}}
